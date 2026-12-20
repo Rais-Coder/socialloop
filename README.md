@@ -78,7 +78,7 @@ From frontend:
     npx playwright install chromium
     npm run test:e2e
 
-For this workspace, set PLAYWRIGHT_BROWSERS_PATH to D:/SocialLoop/.dist/browsers before browser tests to reuse the installed Chromium. The backend test suites create isolated databases and use injected storage adapters. Browser tests start their own servers on ports 5173 and 4000; stop any manually launched development servers first.
+For this workspace, set PLAYWRIGHT_BROWSERS_PATH to D:/SocialLoop/.dist/browsers before browser tests to reuse the installed Chromium. The backend test suites create isolated databases and use injected storage adapters. Browser tests start isolated servers on ports 5174 and 4001, independently of the local development servers.
 
 See [test report](docs/TEST_REPORT.md), [security review](docs/SECURITY_REVIEW.md), and [requirements matrix](docs/REQUIREMENTS_MATRIX.md).
 
@@ -90,15 +90,21 @@ Likes store user ID, username and timestamp; comments add a unique ID and text. 
 
 ## Deployment
 
-The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). Public publication, Atlas, hosted frontend/backend and hosted image acceptance are pending user approval and account configuration.
+The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). Public publication and hosted frontend/backend deployment require approval. Atlas requires correction of the cluster URI; Cloudinary has passed direct verification.
 
 ## Limitations
 
 - Session tokens are stored in sessionStorage and expire after two hours.
 - Likes and comments are capped at 5,000 each per post to bound MongoDB document growth.
 - Popularity sort positions can change between pagination requests.
-- Hosted Cloudinary storage must be verified separately; local testing uses local files or isolated test adapters.
+- Cloudinary authentication, upload, HTTPS delivery and diagnostic deletion have been verified against the real account; the combined Atlas/Cloudinary acceptance test remains blocked by the Atlas hostname configuration.
 
 Optional local seed: with the development API running, execute npm run seed:local from backend. It creates fictional accounts and genuine stored engagement. Every run adds a fresh synthetic dataset; production use is disabled.
 
 Final local verification: 15 backend tests, 9 frontend tests and 1 browser scenario passed. Both builds and lint passed, and dependency audits report zero vulnerabilities.
+
+## Configured cloud services
+
+From backend, run `npm run verify:services` to verify the ignored .env file without printing credentials. The December 20 check confirmed Cloudinary authentication, actual image upload, HTTPS delivery and verified deletion. Atlas DNS discovery returned ENOTFOUND because the cluster hostname appears to contain a placeholder. Copy the actual Cluster0 Drivers URI into the local .env without sharing credentials.
+
+After correcting Atlas, run `npm run test:real` from frontend with the configured Playwright Chromium installation. This explicitly uses real services and cleans only uniquely generated smoke-test data. Standard browser tests use dedicated isolated ports 4001 and 5174; ordinary local startup remains 4000 and 5173.

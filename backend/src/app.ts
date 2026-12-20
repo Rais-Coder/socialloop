@@ -11,7 +11,7 @@ import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import multer from "multer";
 import { z } from "zod";
-import { v2 as cloudinary } from "cloudinary";
+import { cloudImageStorage } from "./services/cloudImageStorage.js";
 import { User, Post } from "./models.js";
 
 type Identity = { userId: string; username: string };
@@ -69,28 +69,10 @@ const signature = (b: Buffer) => {
 export function createApp(
   secret: string,
   origin: string,
-  storage = {
-    async save(buffer: Buffer) {
-      const result = await new Promise<{
-        secure_url: string;
-        public_id: string;
-      }>((resolve, reject) => {
-        cloudinary.uploader
-          .upload_stream(
-            { folder: "socialloop", resource_type: "image" },
-            (error, data) =>
-              error || !data
-                ? reject(error ?? new Error("Upload failed"))
-                : resolve(data),
-          )
-          .end(buffer);
-      });
-      return { imageUrl: result.secure_url, imagePublicId: result.public_id };
-    },
-    async remove(publicId: string) {
-      await cloudinary.uploader.destroy(publicId);
-    },
-  },
+  storage: {
+    save(buffer: Buffer): Promise<{ imageUrl: string; imagePublicId: string }>;
+    remove(publicId: string): Promise<void>;
+  } = cloudImageStorage,
 ) {
   if (secret.length < 32)
     throw new Error("JWT_SECRET must have at least 32 characters");
@@ -395,11 +377,9 @@ export function createApp(
         .json({ message: "Email or username already registered" });
     const status = (err as { status?: number })?.status;
     if (status === 400 || status === 413)
-      return res
-        .status(status)
-        .json({
-          message: status === 413 ? "Request too large" : "Malformed request",
-        });
+      return res.status(status).json({
+        message: status === 413 ? "Request too large" : "Malformed request",
+      });
     res.status(500).json({ message: "Something went wrong" });
   });
   return app;

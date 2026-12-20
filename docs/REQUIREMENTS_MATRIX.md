@@ -25,7 +25,7 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | 19 | Public GitHub repository | BLOCKED | Publication approval pending |
 | 20 | Vercel frontend | BLOCKED | Deployment approval and configuration |
 | 21 | Render backend | BLOCKED | Deployment approval and configuration |
-| 22 | MongoDB Atlas | BLOCKED | Atlas configuration and hosted testing |
+| 22 | MongoDB Atlas | BLOCKED | Configured SRV hostname contains placeholder; DNS SRV and TXT return ENOTFOUND |
 
 ## Bonus and extended requirements
 
@@ -39,5 +39,7 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | Profile and logout | PASS | API profile stats and React logout tests |
 | Concurrent engagement consistency | PASS | Parallel API likes and comments |
 | Structured reusable code | PASS | Distinct frontend pages/components/hooks and backend models/app/server |
-| Cloudinary hosted image upload | BLOCKED | External credentials and live acceptance |
+| Cloudinary hosted image upload | PASS | Authenticated ping, HTTP 200 delivery, diagnostic removal and real Cloudinary browser scenario with isolated MongoDB |
 | Public release and two-user hosted acceptance | BLOCKED | Deployment approval |
+
+Real-service browser acceptance is pending a corrected Atlas connection string. The isolated suites continue to use MongoDB Memory Server.

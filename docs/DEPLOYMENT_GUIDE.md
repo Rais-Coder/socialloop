@@ -3,8 +3,8 @@
 ## Render backend
 
 1. After approval, publish the existing repository to GitHub.
-2. Create a dedicated Atlas database and restricted application user.
-3. Configure Cloudinary image storage.
+2. Use the existing dedicated Atlas database and restricted application user after correcting the cluster URI.
+3. Use the existing verified Cloudinary account.
 4. Connect the repository to Render using render.yaml (backend root directory).
 5. Configure MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, CLOUDINARY_URL and NODE_ENV=production in Render. Render provides PORT. Omit LOCAL_IMAGE_STORAGE in production.
 6. Verify the health endpoint. Do not put secrets in repository files.
@@ -21,4 +21,24 @@ Local development can use npm run dev:local, or LOCAL_IMAGE_STORAGE=true with a 
 
 Free-tier backend cold starts may increase first-request latency. The frontend API timeout is 60 seconds.
 
-Hosted verification and public release are pending approval and account credentials.
+Public release requires approval. Correct the Atlas cluster URI before combined real-service verification.
+
+## Real service preflight
+
+In Atlas, use Cluster0 > Connect > Drivers to obtain the actual cluster connection template. Configure the actual hostname and URL-encoded database password in backend/.env, selecting the socialloop database. The existing URI has an unresolved placeholder hostname. Do not share the credential-bearing URI.
+
+Run in backend:
+
+    npm run verify:services
+
+The command performs an Atlas connection, ping, checks the database name and readWrite role, initializes the existing two application models, and lists collections. It also authenticates to Cloudinary, uploads a temporary original image, checks HTTPS delivery, deletes that image and verifies the deleted resource.
+
+When both services pass, run from frontend:
+
+    npm run test:real
+
+This explicit opt-in browser scenario starts a local API using the configured real services and a local Vite frontend on ports 4002 and 5175. It creates randomly identified synthetic users and posts, then removes only their records and images. Standard npm test and npm run test:e2e remain isolated from Atlas.
+
+The hosted service diagnostic is not a public Render/Vercel acceptance test.
+
+An explicit independent Cloudinary browser check can be run without Atlas by setting SOCIALLOOP_SMOKE_DB=isolated before npm run test:real. It connects to MongoDB Memory Server and the real configured Cloudinary account. This scenario passed on December 20 and removed its synthetic data and two cloud images. It is not evidence of Atlas connectivity. Leave SOCIALLOOP_SMOKE_DB unset for actual Atlas acceptance.

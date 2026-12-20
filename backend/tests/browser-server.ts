@@ -9,7 +9,7 @@ await mongoose.connect(mongo.getUri("socialloop_browser_test"));
 await Promise.all([User.init(), Post.init()]);
 const server = createApp(
   randomBytes(32).toString("hex"),
-  "http://localhost:5173",
+  "http://127.0.0.1:5174",
   {
     async save(buffer) {
       return {
@@ -19,7 +19,7 @@ const server = createApp(
     },
     async remove() {},
   },
-).listen(4000, "127.0.0.1");
+).listen(4001, "127.0.0.1");
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () =>
     server.close(

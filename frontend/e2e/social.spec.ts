@@ -48,12 +48,15 @@ test("two independent users share and interact with posts", async ({
     sessionStorage.getItem("socialloop.token"),
   );
   const unauthorized = await pageB.request.delete(
-    "http://localhost:4000/api/v1/posts/" + postId,
+    "http://127.0.0.1:4001/api/v1/posts/" + postId,
     { headers: { Authorization: "Bearer " + token } },
   );
   expect(unauthorized.status()).toBe(404);
   await pageB.setViewportSize({ width: 390, height: 900 });
-  await pageB.screenshot({ path: "../docs/screenshots/conversation-390.png" });
+  if (process.env.CAPTURE_APP_SCREENSHOTS === "true")
+    await pageB.screenshot({
+      path: "../docs/screenshots/conversation-390.png",
+    });
   for (const width of [390, 768, 1024, 1440]) {
     await pageB.setViewportSize({ width, height: 900 });
     await pageB.goto("/");
@@ -63,7 +66,10 @@ test("two independent users share and interact with posts", async ({
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
-    if (width === 390 || width === 1440)
+    if (
+      process.env.CAPTURE_APP_SCREENSHOTS === "true" &&
+      (width === 390 || width === 1440)
+    )
       await pageB.screenshot({
         path: "../docs/screenshots/feed-" + width + ".png",
         fullPage: width === 1440,

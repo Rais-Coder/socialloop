@@ -9,9 +9,10 @@
     "start": "node dist/server.js",
     "test": "vitest run",
     "test:server": "tsx tests/browser-server.ts",
-    "lint": "cd .. \u0026\u0026 node backend/node_modules/eslint/bin/eslint.js backend/src backend/tests frontend/src frontend/tests frontend/e2e",
+    "lint": "cd .. \u0026\u0026 node backend/node_modules/eslint/bin/eslint.js backend/src backend/tests frontend/src frontend/tests frontend/e2e frontend/real-service",
     "dev:local": "tsx tests/local-server.ts",
-    "seed:local": "tsx tests/seed-local.ts"
+    "seed:local": "tsx tests/seed-local.ts",
+    "verify:services": "tsx tests/verify-services.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
