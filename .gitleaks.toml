@@ -1,0 +1,15 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated dependency and test artifacts plus private reference files"
+paths = [
+  '''(^|/|\\)node_modules(/|\\)''',
+  '''(^|/|\\)\.dist(/|\\)''',
+  '''(^|/|\\)dist(/|\\)''',
+  '''(^|/|\\)test-results(/|\\)''',
+  '''(^|/|\\)playwright-report(/|\\)''',
+  '''(^|/|\\)\.git(/|\\)''',
+  '''WhatsApp Image 2026-12-20 at 12\.33\.0[89] PM.*\.jpeg$''',
+  '''3W .* Full Stack Internship Assignment\.pdf$'''
+]

@@ -1,0 +1,104 @@
+# SocialLoop
+
+**Connect. Share. Engage.**
+
+SocialLoop is a mini social media application built by Rais Saaim Ravish for the 3W Business Private Limited Full Stack Internship assignment (Round 1).
+
+Users can register, publish text or images, explore a public feed, like posts and comment. SocialLoop uses original branding, a navy and blue visual system, and responsive Material UI components.
+
+## Application screenshots
+
+These screenshots were captured from the running application with synthetic test users and an original landscape illustration.
+
+![Desktop social feed](docs/screenshots/feed-1440.png)
+
+![Mobile social feed](docs/screenshots/feed-390.png)
+
+## Features
+
+- Email and username registration, bcrypt password hashing, JWT sign-in and logout.
+- Public feed, text-only, image-only and combined posts, image preview and removal.
+- Server-side search, stable cursor pagination and most-liked/most-commented filters.
+- Idempotent likes, paginated comments and optimistic updates with rollback.
+- Profile posts and real engagement statistics.
+- Dark/light themes, responsive sidebar and mobile bottom navigation.
+
+## Stack and architecture
+
+React, Vite, TypeScript, Material UI, React Router, Axios and TanStack Query. Node.js, Express, Mongoose, MongoDB, bcryptjs, JWT, Zod and Multer. Cloudinary handles hosted image storage.
+
+    Browser (React + TanStack Query)
+                 |
+             REST API
+                 |
+           Express + Mongoose
+             /        |
+          users      posts (embedded likes and comments)
+                       |
+                    Cloudinary images
+
+Exactly two collections store application data. See [architecture](docs/ARCHITECTURE.md) and [API documentation](docs/API_DOCUMENTATION.md).
+
+## Start locally on Windows
+
+Prerequisites: Node.js 22 and npm. From the project root:
+
+    cd backend
+    npm ci
+    npm run dev:local
+
+In a second terminal:
+
+    cd frontend
+    npm ci
+    npm run dev
+
+The development launcher uses an isolated MongoDB server inside the workspace and stores local uploaded images under backend/.uploads. It reuses the verified MongoDB executable when available and otherwise downloads MongoDB on first startup. It generates a temporary JWT signing secret. The database and images persist across restarts, while sessions require sign-in again.
+
+- Frontend: http://localhost:5173
+- API health: http://localhost:4000/health
+- API prefix: http://localhost:4000/api/v1
+
+To use an existing MongoDB instance, copy backend/.env.example to backend/.env, set a connection URI, random JWT secret (32+ characters) and allowed frontend origin. Set LOCAL_IMAGE_STORAGE=true for local files or configure CLOUDINARY_URL. Then use npm run dev instead of npm run dev:local. Never commit credentials.
+
+The frontend development server proxies /api/v1 to localhost:4000. Set VITE_API_URL in frontend/.env for another API origin.
+
+## Testing and build
+
+From backend:
+
+    npm test
+    npm run lint
+    npm run build
+
+From frontend:
+
+    npm test
+    npm run build
+    npx playwright install chromium
+    npm run test:e2e
+
+For this workspace, set PLAYWRIGHT_BROWSERS_PATH to D:/SocialLoop/.dist/browsers before browser tests to reuse the installed Chromium. The backend test suites create isolated databases and use injected storage adapters. Browser tests start their own servers on ports 5173 and 4000; stop any manually launched development servers first.
+
+See [test report](docs/TEST_REPORT.md), [security review](docs/SECURITY_REVIEW.md), and [requirements matrix](docs/REQUIREMENTS_MATRIX.md).
+
+## Database
+
+Users store username, normalized username, unique normalized email, password hash and timestamps. Posts store author ID, author username, text, image URL, image public ID, embedded likes and comments, count fields and timestamps.
+
+Likes store user ID, username and timestamp; comments add a unique ID and text. Atomic conditional database updates prevent duplicate likes and maintain count consistency.
+
+## Deployment
+
+The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). Public publication, Atlas, hosted frontend/backend and hosted image acceptance are pending user approval and account configuration.
+
+## Limitations
+
+- Session tokens are stored in sessionStorage and expire after two hours.
+- Likes and comments are capped at 5,000 each per post to bound MongoDB document growth.
+- Popularity sort positions can change between pagination requests.
+- Hosted Cloudinary storage must be verified separately; local testing uses local files or isolated test adapters.
+
+Optional local seed: with the development API running, execute npm run seed:local from backend. It creates fictional accounts and genuine stored engagement. Every run adds a fresh synthetic dataset; production use is disabled.
+
+Final local verification: 15 backend tests, 9 frontend tests and 1 browser scenario passed. Both builds and lint passed, and dependency audits report zero vulnerabilities.

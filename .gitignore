@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+coverage/
+
+# Testing
+playwright-report/
+test-results/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+/3W – Full Stack Internship Assignment.pdf
+/WhatsApp Image 2026-12-20 at 12.33.08 PM (1).jpeg
+/WhatsApp Image 2026-12-20 at 12.33.08 PM (2).jpeg
+/WhatsApp Image 2026-12-20 at 12.33.08 PM (3).jpeg
+/WhatsApp Image 2026-12-20 at 12.33.08 PM.jpeg
+/WhatsApp Image 2026-12-20 at 12.33.09 PM (1).jpeg
+/WhatsApp Image 2026-12-20 at 12.33.09 PM.jpeg
+/.dist/
+/backend/.uploads/
