@@ -2,7 +2,7 @@
 
 ## Render backend
 
-1. The private GitHub repository (https://github.com/Rais-Coder/socialloop.git) is configured as local origin. Push only after publication approval.
+1. The public GitHub repository (https://github.com/Rais-Coder/socialloop.git) is configured as local origin. Further pushes require approval.
 2. Use the verified dedicated Atlas database and restricted application user.
 3. Use the existing verified Cloudinary account.
 4. Connect the repository to Render using render.yaml (backend root directory).
@@ -58,7 +58,7 @@ The recovery tool verifies the configured socialloop database, restricts account
 - Backend: https://socialloop-api.onrender.com
 - API base: https://socialloop-api.onrender.com/api/v1
 - Health: https://socialloop-api.onrender.com/health
-- GitHub: https://github.com/Rais-Coder/socialloop (private)
+- GitHub: https://github.com/Rais-Coder/socialloop (public)
 
 Maintainer-reported deployment configuration: Render Free instance in Singapore (512 MB), Node.js 22.20.0, Vercel Hobby with Vite, Atlas socialloop, Cloudinary and LOCAL_IMAGE_STORAGE=false. Black-box acceptance confirmed the URLs, actual configured cloud service writes, HTTPS and production CORS. The provider dashboard settings were supplied by the maintainer, not directly inspected.
 
@@ -92,4 +92,9 @@ To repeat hosted checks:
 
 The release artifact command checks actual headers and SHA-256 asset equality against the built frontend; the hosted tests use exact synthetic record cleanup. For local isolated browser tests, rebuild frontend without the production VITE_API_URL variable first.
 
-Public GitHub access remains blocked (anonymous HTTP 404). The owner must make the repository public and verify anonymous access before submission. Do not change visibility or push documentation updates without approval.
+Public GitHub accessibility is verified (anonymous HTTP 200 and public repository metadata). The public main commit fe8e4d5 includes the verified release. No further deployment is required for the application. Do not change visibility or push additional documentation updates without approval.
+
+
+## Submission
+
+The official assignment requires the public GitHub repository and hosted application, with Vercel frontend, Render backend and Atlas database. All are verified. The submission deadline is December 21, 2026. Fill the official Round 1 Task Submission Form from the provided assignment PDF in a signed-in Google browser. Anonymous access redirects to sign-in, so its exact questions must be checked by the candidate. No submission has been performed.

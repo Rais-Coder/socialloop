@@ -90,14 +90,14 @@ Likes store user ID, username and timestamp; comments add a unique ID and text. 
 
 ## Deployment
 
-The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). The frontend and backend have been deployed and passed hosted functional acceptance. Atlas and Cloudinary passed direct and hosted browser acceptance. Public repository visibility remains pending owner approval; the two fixes are deployed and verified.
+The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). The frontend and backend have been deployed and passed hosted functional acceptance. Atlas and Cloudinary passed direct and hosted browser acceptance. The repository is public, and the two fixes are deployed and verified.
 
 ## Limitations
 
 - Session tokens are stored in sessionStorage and expire after two hours.
 - Likes and comments are capped at 5,000 each per post to bound MongoDB document growth.
 - Popularity sort positions can change between pagination requests.
-- The configured Atlas and Cloudinary services passed direct and browser acceptance tests. The public Render and Vercel deployment still requires verification.
+- The configured Atlas and Cloudinary services passed direct and browser acceptance tests. The public Render and Vercel deployment passed hosted functional acceptance.
 
 Optional local seed: with the development API running, execute npm run seed:local from backend. It creates fictional accounts and genuine stored engagement. Every run adds a fresh synthetic dataset; production use is disabled.
 
@@ -131,7 +131,7 @@ The latest verification on December 20 used the already configured Atlas and Clo
 
 The latest isolated suites passed (15 backend, 9 frontend, 1 Playwright). The expanded controlled Atlas/Cloudinary browser test passed in 31.8 seconds, with optimistic like/comment state checked before server writes, concurrent duplicate-like prevention, unlike, search, cursor pagination and exact collection verification. All controlled test data and images were removed.
 
-The supplied private repository is configured as local origin: https://github.com/Rais-Coder/socialloop.git. Changing repository visibility or deploying additional commits requires approval.
+The verified public repository is configured as local origin: https://github.com/Rais-Coder/socialloop.git. Changing repository visibility or deploying additional commits requires approval.
 
 
 ## Live application and production verification
@@ -139,18 +139,23 @@ The supplied private repository is configured as local origin: https://github.co
 - Frontend: https://socialloop-demo.vercel.app
 - Backend: https://socialloop-api.onrender.com
 - API health: https://socialloop-api.onrender.com/health
-- Repository: https://github.com/Rais-Coder/socialloop (private)
+- Repository: https://github.com/Rais-Coder/socialloop (public)
 
 The hosted browser scenario passed 36/36 functional checks; the independent unapproved-origin browser check also passed. The run used the actual Render backend for 96 observed API requests, scanned five frontend assets and 96 API responses with zero credential matches, and verified exact cleanup of two synthetic accounts, three posts and two Cloudinary images. Warm health was observed at 74 ms; browser feed ready at 394 ms; text post 249 ms; actual image post upload 1,498 ms. See docs/TEST_REPORT.md for all measurements and cold-start qualification.
 
-The two production findings are resolved in the verified release: authenticated controls wait for session restoration, and deployed Vercel responses match the explicit CSP, nosniff, frame and referrer headers. Anonymous GitHub returns HTTP 404 while the repository remains private.
+The two production findings are resolved in the verified release: authenticated controls wait for session restoration, and deployed Vercel responses match the explicit CSP, nosniff, frame and referrer headers. Anonymous GitHub now returns HTTP 200; the repository, README and frontend/backend source are public.
 
 To repeat deployed acceptance without launching localhost servers, run npm run verify:production in backend, then npm run test:production in frontend. The hosted test uses the ignored backend .env for checked, exact synthetic cleanup only. No deployment or visibility changes are performed by these commands.
 
 ## Final release verification
 
-Remote main is 7fb21c2af82ccda8448d8021a960bb67f7db8d45, including fix commit 7c81cbdd86b9196ae073936b2870caa3a445a4448. All five referenced Vercel assets are byte-identical to the local production build with the deployed API URL. All configured headers match. Three production Playwright scenarios passed, including all 36 functional checks, unauthorized-origin CORS and delayed-session restoration. CSP allowed real API requests, authentication, Cloudinary images and styling. Release checks: 47 PASS, 0 FAIL, 1 SKIP (no confirmed cold start), 1 BLOCKED (private repository).
+Public main at the final gate is fe8e4d569742f159615dc126189bb6f563aac8aa, including release 7fb21c2 and fix commit 7c81cbdd86b9196ae073936b2870caa3a445a4448. All five referenced Vercel assets are byte-identical to the local production build with the deployed API URL. All configured headers match. Three production Playwright scenarios passed, including all 36 functional checks, unauthorized-origin CORS and delayed-session restoration. CSP allowed real API requests, authentication, Cloudinary images and styling. Final gate release checks: 48 PASS, 0 FAIL, 1 SKIP (no confirmed cold start), 0 BLOCKED.
 
 The release verification observed 97 actual API requests, zero unexpected browser/network errors, and zero credential matches across five assets and 96 readable API responses. Final exact synthetic cleanup removed three users, three posts and two Cloudinary images. Atlas collection count remains exactly two.
 
-**Final verdict: NOT READY FOR SUBMISSION solely because GitHub remains private.** All technical release checks passed. The owner must change repository visibility and verify anonymous access.
+**All 22 official project requirements pass.** The final public repository and deployment gate passed. The official Google Form requires signed-in access to verify its exact question list; submission remains the candidate's responsibility.
+
+
+## Public submission gate
+
+Anonymous GitHub and public repository metadata returned HTTP 200 (visibility public). Main contains the eight intended commits and the public README and frontend/backend source are accessible. All seven private reference files and checked environment-file paths return HTTP 404. The complete reachable public history has no Gitleaks findings. Frontend availability, health, CORS and the five byte-identical deployed frontend assets were reverified. No production data was changed during this gate.

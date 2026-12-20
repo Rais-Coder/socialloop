@@ -22,7 +22,7 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | 16 | Immediate updates | PASS | Isolated optimistic rollback tests; real browser verifies pending state before API write and zero DB counts while requests are held |
 | 17 | Exactly two MongoDB collections | PASS | listCollections returns posts and users |
 | 18 | Separate frontend and backend | PASS | Separate directories and lockfiles |
-| 19 | Public GitHub repository | BLOCKED | User confirms private repository; anonymous HTTPS access returned HTTP 404 |
+| 19 | Public GitHub repository | PASS | Anonymous HTTPS 200; GitHub metadata visibility public; README and frontend/backend source HTTP 200 |
 | 20 | Vercel frontend | PASS | Deployed Vercel frontend HTTP 200, hosted browser checks passed |
 | 21 | Render backend | PASS | Deployed Render health HTTP 200, authenticated production API checks passed |
 | 22 | MongoDB Atlas | PASS | Actual socialloop database connected, ping 81 ms, readWrite role verified, posts/users collections listed |
@@ -40,7 +40,7 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | Concurrent engagement consistency | PASS | Parallel API likes and comments |
 | Structured reusable code | PASS | Distinct frontend pages/components/hooks and backend models/app/server |
 | Cloudinary hosted image upload | PASS | Authenticated ping, HTTP 200 delivery, diagnostic removal and browser acceptance with both isolated MongoDB and actual Atlas |
-| Public two-user hosted functional acceptance | PASS | All 36 release checks passed; public repository visibility pending |
+| Public two-user hosted functional acceptance | PASS | All 36 release checks passed; public repository independently verified |
 
 The isolated suites continue to use MongoDB Memory Server. The expanded real Atlas/Cloudinary browser scenario passed on December 20 (31.8 seconds), including pre-write optimistic checks, duplicate likes, search, pagination and exact collections. Its exact synthetic records and cloud images were cleaned up.
 
@@ -104,8 +104,24 @@ Supplementary release checks:
 | Credential scan of loaded bundles and API responses | PASS |
 | Frontend security-header completeness | PASS (all four intended headers match exactly) |
 | Immediate post action during session restoration | PASS (guest controls hidden until real identity restored) |
-| Anonymous GitHub repository access | BLOCKED (private; HTTP 404) |
+| Anonymous GitHub repository access | PASS (HTTP 200; public metadata and source verified) |
 | Confirmed Render cold-start timing | SKIP (no confirmed cold start observed) |
-| Remote main and deployed frontend artifact match | PASS (origin/main 7fb21c2; all five assets byte-identical) |
+| Remote main and deployed frontend artifact match | PASS (origin/main fe8e4d5; all five assets byte-identical) |
 
-Final total across both checklists: **47 PASS, 0 FAIL, 1 SKIP, 1 BLOCKED (49 checks)**. The only mandatory submission blocker is private GitHub visibility.
+Updated total across both checklists: **48 PASS, 0 FAIL, 1 SKIP, 0 BLOCKED (49 checks)**. The final public-repository gate passed. All 22 project requirements pass.
+
+
+## Official assignment reconciliation
+
+The four-page official 3W Full Stack Internship Assignment PDF was reviewed in full, including the embedded Round 1 submission form link. The 22-row matrix above decomposes its features and deliverables; the PDF groups them under five steps rather than numbering 22 separate requirements.
+
+| Official PDF section | Coverage | Status |
+|---|---|---|
+| Step 1 (page 1), TaskPlanet reference and social UI inspiration | Candidate-supplied six screenshots reviewed; original responsive navy/blue social UI | PASS |
+| Step 2 (pages 1-2), account, post, public feed, likes and comments | Matrix rows 1-15; hosted 36-check suite | PASS |
+| Step 3 (page 2), React, Node/Express, MongoDB, approved styling | Public frontend/backend manifests and source; React, Express, MongoDB/Mongoose, Material UI and CSS. No Tailwind usage found in frontend sources, configuration or lockfile | PASS |
+| Step 4 (page 2), simple responsive social UI, exactly two collections, authentication flow and immediate interactions | Matrix rows 1-17; hosted optimistic pre-write verification and Atlas collection assertions | PASS |
+| Step 5 (pages 2-3), public GitHub link, separate code folders, Vercel/Render/Atlas deployment | Matrix rows 18-22; anonymous public GitHub tree/source and hosted deployment verified | PASS |
+| Submission guidelines (page 3) | Round 1 Task Submission Form linked in PDF; deadline December 21, 2026 | Instructions verified; exact field list BLOCKED by Google sign-in |
+
+All 22 project requirements are verified. The separate Google Form field-list verification requires signed-in access or the candidate's screenshots/questions. No response has been submitted.

@@ -1,41 +1,42 @@
-# Final release acceptance report
+# Final submission gate
 
-## Verdict: NOT READY FOR SUBMISSION
+## Project verdict: READY FOR SUBMISSION
 
-All technical production acceptance checks passed. The repository remains private, and the mandatory public repository requirement is BLOCKED until the owner changes visibility and anonymous access is verified.
+All 22 official project requirements pass, including anonymous public GitHub access. The application has no outstanding technical or deployment blockers. The official Google Form requires sign-in; exact form questions and any additional required candidate information remain unverified until the candidate opens it. No assignment has been submitted.
 
-## Release identification
+## Verified deliverables
 
-- Production frontend: https://socialloop-demo.vercel.app
-- Production API: https://socialloop-api.onrender.com/api/v1
-- Production health: https://socialloop-api.onrender.com/health
-- Repository: https://github.com/Rais-Coder/socialloop
-- Actual remote main: 7fb21c2af82ccda8448d8021a960bb67f7db8d45
-- Session restoration and security headers fix: 7c81cbdd86b9196ae073936b2870caa3a445a4448, included in the remote release.
+- GitHub: https://github.com/Rais-Coder/socialloop (anonymous HTTP 200, public).
+- Frontend: https://socialloop-demo.vercel.app (HTTP 200, anonymous feed renders).
+- Backend: https://socialloop-api.onrender.com (health HTTP 200).
+- API: https://socialloop-api.onrender.com/api/v1.
+- Database: MongoDB Atlas, socialloop, exactly users and posts.
 
-A reproducible production build referenced the same five frontend assets as the deployed Vercel HTML. All five assets were byte-identical by SHA-256, and the four configured security headers matched the actual deployment exactly. The Render API health, CORS and full integration were verified; its public endpoint does not expose a separate Git commit attestation.
+Public main was independently verified as fe8e4d569742f159615dc126189bb6f563aac8aa. All eight intended commits are publicly visible, including release commit 7fb21c2 and session/header fix commit 7c81cbd. There is one public branch (main), no tags, and public README/frontend/backend source requests returned HTTP 200.
 
-## Results
+## Final checks
 
 | Category | PASS | FAIL | SKIP | BLOCKED |
 |---|---:|---:|---:|---:|
-| Hosted functional requirements | 36 | 0 | 0 | 0 |
-| Supplementary release/infrastructure/security/edge checks | 11 | 0 | 1 | 1 |
-| Total | 47 | 0 | 1 | 1 |
+| Hosted functional requirements (verified final release) | 36 | 0 | 0 | 0 |
+| Supplementary release/infrastructure/security/edge checks | 12 | 0 | 1 | 0 |
+| Total | 48 | 0 | 1 | 0 |
 
-All three hosted Playwright scenarios passed. In particular, the delayed-session release test confirmed that identity restoration hides guest controls until the real identity response arrives, then enables the composer without redirect. The deployed security headers include CSP, frame DENY, nosniff and explicit referrer policy, with no unexpected browser or network errors during the full hosted functional run.
+Previous released acceptance exercised 36 actual hosted functional checks plus delayed session restoration and denied CORS. This gate reproduced the five byte-identical frontend production assets, checked actual security headers, and reverified health, CORS and anonymous browser feed with zero unexpected errors. No synthetic production records were created by this final gate. Earlier release smoke tests removed their exact three synthetic users, three posts and two Cloudinary images; Atlas remained exactly two collections.
 
-The run observed 97 actual deployed API requests, zero unexpected origins, zero credential matches across five assets and 96 readable API response bodies, and zero unexpected console/page/HTTP/request errors. Both npm audits reported zero vulnerabilities.
+## Security
 
-## Cleanup
+Public tree and all eight reachable history commits were inspected. Seven original assignment references and checked environment-file raw URLs returned HTTP 404. No private path is tracked in the public tree or history. Gitleaks public history and working-file scans returned no leaks. Five frontend assets were re-scanned, with zero credential findings. The deployed CSP, frame DENY, nosniff and referrer policy still match the intended configuration.
 
-The full browser scenario cleaned two uniquely generated users, three posts and two cloud images. The session restoration scenario cleaned one additional synthetic user and created no posts. A separate read-only Atlas verification confirmed zero matching exact synthetic users/posts and exactly posts/users collections in socialloop. No unrelated data was modified.
+## Official submission instructions
+
+The provided PDF states Round 1 Task Submission Form and a December 21, 2026 deadline. The form requires Google sign-in, preventing anonymous field inspection. Known project submission values have been prepared locally in an ignored answer sheet under .dist. The candidate must review any additional required form fields and supply personal information where requested. The form has not been submitted.
 
 ## Remaining limitations
 
-- GitHub is private (anonymous HTTP 404); only the owner can approve a visibility change.
-- Render Free cold-start latency was not measured because no actual cold start was confirmed.
-- JWTs are stored in sessionStorage and expire after two hours.
-- Embedded engagements are bounded and popularity cursor ordering may shift during concurrent activity.
+- Exact Google Form fields cannot be independently verified anonymously.
+- Render Free confirmed cold-start latency was not measured; current warm health was 76 ms.
+- JWTs use sessionStorage with two-hour expiry.
+- Embedded engagements are bounded and popularity pagination may change when counts change concurrently.
 
-All local and production functional acceptance work is complete. Public repository visibility and anonymous accessibility verification remain the sole mandatory submission blocker.
+No application redeployment is necessary for the verified release. The local documentation update must remain unpushed until approved.

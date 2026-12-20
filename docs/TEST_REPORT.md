@@ -139,3 +139,12 @@ Cleanup: the functional scenario removed exactly two generated users, three post
 The initial request was not a confirmed cold start. No confirmed cold sample was observed (SKIP). Warm and single-run observed measurements are not guarantees of future performance.
 
 Final total: 49 recorded checks, 47 PASS, 0 FAIL, 1 SKIP, 1 BLOCKED. The blocked item is anonymous GitHub accessibility (private repository; HTTP 404).
+
+
+## Public submission gate ? December 20, 2026
+
+The owner made GitHub public and pushed the final release-verification documentation commit. Anonymous GitHub HTML and API metadata returned HTTP 200, visibility public, default branch main. Remote main and the local tracking ref matched fe8e4d569742f159615dc126189bb6f563aac8aa, all eight intended commits were returned by the public commits API, and publicly listed branches/tags were main only and no tags. The public README and both frontend/backend source files returned HTTP 200. The seven original private reference files and three checked environment paths returned HTTP 404. Public tree (84 entries) and reachable history (66 unique paths) contained no forbidden paths. Gitleaks scanned the eight reachable public commits and found no leaks.
+
+Current production health 202 ms initial observed, 76 ms immediate warm, anonymous API feed 151 ms, frontend HTML 282 ms; all HTTP 200 over HTTPS. Actual browser anonymous feed rendered with zero errors, failed requests or unexpected origins. Unapproved-origin browser CORS test passed (315 ms). All five frontend production artifacts still match the intended build by SHA-256; all four deployed frontend security headers match exactly. Five hosted assets were scanned again with zero configured credential findings. Previous 36 hosted functional checks and release session-restoration verification apply to the identical deployed assets. No synthetic data was created during this gate and no confirmed cold start was observed.
+
+Updated release checklist: 48 PASS, 0 FAIL, 1 SKIP, 0 BLOCKED (49 checks). All 22 project requirements PASS. The official four-page PDF and form link were reviewed. The anonymous Google Form redirects to Google sign-in; exact required form questions remain BLOCKED separately from technical release verification. No form was completed or submitted.

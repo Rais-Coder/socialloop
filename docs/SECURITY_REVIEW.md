@@ -43,3 +43,10 @@ The actual Vercel response now returns all four intended security headers exactl
 The delayed real /auth/me browser check verified that a stored authenticated session now shows a restoration state before enabling controls, resolves to the authenticated composer, and does not redirect to login. Backend CORS headers and actual unauthorized-origin browser behavior passed.
 
 Five assets and 96 readable API responses were checked without printing credentials; there were zero matches. Both dependency audits found zero vulnerabilities. The working publishable files, staged changes and reachable history were scanned with Gitleaks; the intentionally configured ignored .env is excluded from the working publishable-file scan. No private references, .env files or local uploads are tracked. The two earlier production security/UX findings are resolved in the deployed release.
+
+
+## Public repository gate
+
+Anonymous GitHub metadata confirms public visibility and main resolves to fe8e4d569742f159615dc126189bb6f563aac8aa. The public repository exposes one branch, no tags and eight commits; the local reachable history matches those public commit IDs. The public tree and all historical tracked paths were checked for private material. GitHub raw URLs returned HTTP 404 for the seven assignment references and three tested environment-file paths. Gitleaks scanned all eight public commits and found no leaks; the working publishable-file scan also found none. The public README and application code are accessible.
+
+Five current deployed assets were re-scanned for configured credential values with zero findings. All four deployed security headers still match the release; actual anonymous browser rendering and the unauthorized-origin CORS browser test passed. This final gate made no production mutations.
