@@ -3,7 +3,7 @@
 ## Render backend
 
 1. After approval, publish the existing repository to GitHub.
-2. Use the existing dedicated Atlas database and restricted application user after correcting the cluster URI.
+2. Use the verified dedicated Atlas database and restricted application user.
 3. Use the existing verified Cloudinary account.
 4. Connect the repository to Render using render.yaml (backend root directory).
 5. Configure MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, CLOUDINARY_URL and NODE_ENV=production in Render. Render provides PORT. Omit LOCAL_IMAGE_STORAGE in production.
@@ -21,11 +21,11 @@ Local development can use npm run dev:local, or LOCAL_IMAGE_STORAGE=true with a 
 
 Free-tier backend cold starts may increase first-request latency. The frontend API timeout is 60 seconds.
 
-Public release requires approval. Correct the Atlas cluster URI before combined real-service verification.
+Public release requires approval. Atlas and Cloudinary preflight and combined local-browser acceptance passed.
 
 ## Real service preflight
 
-In Atlas, use Cluster0 > Connect > Drivers to obtain the actual cluster connection template. Configure the actual hostname and URL-encoded database password in backend/.env, selecting the socialloop database. The existing URI has an unresolved placeholder hostname. Do not share the credential-bearing URI.
+In Atlas, use Cluster0 > Connect > Drivers to obtain the actual cluster connection template. Configure the actual hostname and URL-encoded database password in backend/.env, selecting the socialloop database. The local URI has been verified against the configured Atlas cluster. Do not share the credential-bearing URI.
 
 Run in backend:
 
@@ -33,7 +33,7 @@ Run in backend:
 
 The command performs an Atlas connection, ping, checks the database name and readWrite role, initializes the existing two application models, and lists collections. It also authenticates to Cloudinary, uploads a temporary original image, checks HTTPS delivery, deletes that image and verifies the deleted resource.
 
-When both services pass, run from frontend:
+To repeat the controlled real-service browser test, run from frontend:
 
     npm run test:real
 
@@ -41,4 +41,4 @@ This explicit opt-in browser scenario starts a local API using the configured re
 
 The hosted service diagnostic is not a public Render/Vercel acceptance test.
 
-An explicit independent Cloudinary browser check can be run without Atlas by setting SOCIALLOOP_SMOKE_DB=isolated before npm run test:real. It connects to MongoDB Memory Server and the real configured Cloudinary account. This scenario passed on December 20 and removed its synthetic data and two cloud images. It is not evidence of Atlas connectivity. Leave SOCIALLOOP_SMOKE_DB unset for actual Atlas acceptance.
+An explicit independent Cloudinary browser check can be run without Atlas by setting SOCIALLOOP_SMOKE_DB=isolated before npm run test:real. It connects to MongoDB Memory Server and the real configured Cloudinary account. This scenario passed on December 20 and removed its synthetic data and two cloud images. It is not evidence of Atlas connectivity. Leave SOCIALLOOP_SMOKE_DB unset for actual Atlas acceptance. The Atlas mode passed on December 20 and verified removal of its exact generated accounts, posts and cloud images.

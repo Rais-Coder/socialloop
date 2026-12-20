@@ -8,14 +8,16 @@ The seven private reference files and environment files are excluded from Git. B
 
 ## Deployment status
 
-BLOCKED for public submission. GitHub publication, Vercel frontend and Render backend require publication approval. Atlas connection is blocked by DNS discovery (ENOTFOUND, placeholder hostname). Cloudinary authenticated ping, upload, HTTPS delivery and verified removal passed. Combined Atlas/Cloudinary and public hosted acceptance remain outstanding.
+BLOCKED for public submission. GitHub publication, Vercel frontend and Render backend require publication approval. Atlas and Cloudinary direct connectivity and combined real-service two-user browser acceptance passed. The exact synthetic accounts, posts and uploaded images were removed and absence verified. Public hosted acceptance remains outstanding.
 
 ## Limitations
 
-Session tokens use sessionStorage with two-hour expiry. Embedded engagements are bounded. Popularity pagination shifts when counts change. Local runtime uses a dedicated isolated database and optional local file storage; hosted deployments require Atlas and Cloudinary.
+Session tokens use sessionStorage with two-hour expiry. Embedded engagements are bounded. Popularity pagination shifts when counts change. Local runtime supports an isolated development database or the configured verified Atlas and Cloudinary services.
 
 Initial validated application commit: 6331687. Working directory, staged changes and committed history scans returned no leaks. Local startup and persistence after a server restart were verified. The local synthetic seed also ran successfully.
 
 ## Configured service follow-up
 
-Actual Cloudinary authentication, HTTPS upload and deletion passed. The separate real Cloudinary browser scenario using MongoDB Memory Server passed and removed the exact synthetic users/posts and uploaded images. Atlas DNS discovery failed with ENOTFOUND; no connection or Atlas smoke writes occurred. Copy the actual Cluster0 Drivers connection template into the ignored backend .env. The real Atlas browser scenario is prepared for execution after the URI resolves.
+Actual Atlas connection passed (1,146 ms, ping 78 ms), verified socialloop database and exactly posts/users collections with readWrite permission. Cloudinary authenticated ping (812 ms), HTTPS upload delivery (HTTP 200) and diagnostic cleanup passed. Separate real Cloudinary browser acceptance with isolated MongoDB and combined real Atlas/Cloudinary browser acceptance both passed. Synthetic accounts, posts and cloud images were removed and absence verified.
+
+Normal local frontend and backend are running with the verified Atlas/Cloudinary configuration. Health, frontend and proxied public feed returned HTTP 200. The remaining blockers are GitHub publication approval and public Render/Vercel deployment and acceptance.

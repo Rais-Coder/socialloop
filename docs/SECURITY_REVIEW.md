@@ -18,7 +18,7 @@ Production and development npm audits returned zero vulnerabilities in both pack
 
 ## Residual limitations
 
-Bearer tokens stored in sessionStorage remain accessible to JavaScript. Logout removes the token locally, while existing issued tokens expire naturally. Image signatures identify supported formats. Real Cloudinary authentication, upload, HTTPS delivery and removal passed; public deployment integration still needs verification. The bounded embedded arrays are appropriate for internship-scale use. Production image storage requires Cloudinary and the hosted database requires Atlas.
+Bearer tokens stored in sessionStorage remain accessible to JavaScript. Logout removes the token locally, while existing issued tokens expire naturally. Image signatures identify supported formats. Real Cloudinary authentication, upload, HTTPS delivery and removal passed. The real Atlas application user has readWrite permission on socialloop; combined browser acceptance verified exact record and image cleanup. Public deployment integration still needs verification. The bounded embedded arrays are appropriate for internship-scale use. Production image storage requires Cloudinary and the hosted database requires Atlas.
 
 ## Gitleaks evidence
 

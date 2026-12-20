@@ -90,14 +90,14 @@ Likes store user ID, username and timestamp; comments add a unique ID and text. 
 
 ## Deployment
 
-The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). Public publication and hosted frontend/backend deployment require approval. Atlas requires correction of the cluster URI; Cloudinary has passed direct verification.
+The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). Public publication and hosted frontend/backend deployment require approval. Atlas and Cloudinary passed direct connectivity checks and a controlled two-user browser acceptance test.
 
 ## Limitations
 
 - Session tokens are stored in sessionStorage and expire after two hours.
 - Likes and comments are capped at 5,000 each per post to bound MongoDB document growth.
 - Popularity sort positions can change between pagination requests.
-- Cloudinary authentication, upload, HTTPS delivery and diagnostic deletion have been verified against the real account; the combined Atlas/Cloudinary acceptance test remains blocked by the Atlas hostname configuration.
+- The configured Atlas and Cloudinary services passed direct and browser acceptance tests. The public Render and Vercel deployment still requires verification.
 
 Optional local seed: with the development API running, execute npm run seed:local from backend. It creates fictional accounts and genuine stored engagement. Every run adds a fresh synthetic dataset; production use is disabled.
 
@@ -105,6 +105,22 @@ Final local verification: 15 backend tests, 9 frontend tests and 1 browser scena
 
 ## Configured cloud services
 
-From backend, run `npm run verify:services` to verify the ignored .env file without printing credentials. The December 20 check confirmed Cloudinary authentication, actual image upload, HTTPS delivery and verified deletion. Atlas DNS discovery returned ENOTFOUND because the cluster hostname appears to contain a placeholder. Copy the actual Cluster0 Drivers URI into the local .env without sharing credentials.
+From backend, run `npm run verify:services` to verify the ignored .env file without printing credentials. The December 20 check confirmed Cloudinary authentication, actual image upload, HTTPS delivery and verified deletion. Atlas initially failed DNS discovery with a placeholder hostname. The actual Cluster0 URI was subsequently configured, its duplicate assignment prefix removed, and the socialloop database path corrected. The final connection took 1,146 ms and ping took 78 ms; the readWrite role and exactly posts/users collections were verified.
 
-After correcting Atlas, run `npm run test:real` from frontend with the configured Playwright Chromium installation. This explicitly uses real services and cleans only uniquely generated smoke-test data. Standard browser tests use dedicated isolated ports 4001 and 5174; ordinary local startup remains 4000 and 5173.
+The combined cloud-service acceptance test passed on December 20 (40.3 seconds), and cleanup removed its exact generated users, posts and cloud images. To repeat it, run `npm run test:real` from frontend with the configured Playwright Chromium installation. This explicitly uses real services and cleans only uniquely generated smoke-test data. Standard browser tests use dedicated isolated ports 4001 and 5174; ordinary local startup remains 4000 and 5173.
+
+## Run against the verified configured cloud services
+
+The existing ignored backend/.env selects Atlas and Cloudinary (LOCAL_IMAGE_STORAGE=false). Use two terminals:
+
+Backend:
+
+    cd backend
+    npm run dev
+
+Frontend:
+
+    cd frontend
+    npm run dev
+
+Frontend http://localhost:5173, API http://localhost:4000/health. The alternative npm run dev:local uses an isolated database and local image files.
