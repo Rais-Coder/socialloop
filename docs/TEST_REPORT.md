@@ -55,7 +55,7 @@ Normal entry-point verification: npm run dev using the corrected ignored backend
 - Final smoke cleanup: exact generated accounts, posts and cloud images removed and absence verified.
 
 
-## Final hosted production acceptance ? December 20, 2026
+## Pre-release hosted production acceptance ? December 20, 2026
 
 - Production frontend: https://socialloop-demo.vercel.app
 - Production backend: https://socialloop-api.onrender.com
@@ -103,4 +103,39 @@ Backend 15/15 tests passed. Frontend 10/10 tests passed, including a delayed-ses
 
 The proposed Vercel security headers address the observed absent frontend CSP, frame protection, nosniff and explicit referrer policy. They passed a local production-build regression but remain unverified on the public deployment until approved redeployment.
 
-Host functional checks: 36 PASS. Supplementary infrastructure/security/edge checks: 8 PASS, 2 FAIL (local fixes pending redeployment), 1 SKIP (confirmed cold start), 1 BLOCKED (public GitHub). Total recorded checks: 48, with 44 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. The separate successful CORS and defect-characterization Playwright scenarios support these supplementary results.
+Pre-release functional checks: 36 PASS. Pre-release supplementary checks: 8 PASS, 2 FAIL (fixes were awaiting redeployment at that time), 1 SKIP (confirmed cold start), 1 BLOCKED (public GitHub). Pre-release total: 48, with 44 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. The final release rerun below supersedes these counts. The separate successful CORS and defect-characterization Playwright scenarios support these supplementary results.
+
+
+## Final released production verification ? December 20, 2026
+
+The intended source release is 7fb21c2af82ccda8448d8021a960bb67f7db8d45, verified by git ls-remote origin refs/heads/main and the local origin/main ref. The session and header fix commit 7c81cbdd86b9196ae073936b2870caa3a445a4448 is included. A local production build using the deployed API URL produced five assets that exactly matched the SHA-256 digests of the assets referenced by the deployed Vercel HTML. The entry asset is assets/index-Dc5O8gko.js with SHA-256 adee21cb894e9160ca6ebadc940649c42459b59d6fe66204435ba52463f6fe44. All four headers in vercel.json matched the public response values exactly. The public backend endpoint does not expose its internal Render Git commit metadata; backend functionality and security headers were verified directly.
+
+All three hosted Playwright scenarios passed: 36 functional checks (59.1 seconds), unauthorized-origin CORS check (242 ms), and the delayed-session release verification (2.8 seconds); total runner 1.1 minutes. During the delayed identity request, guest interaction controls were hidden; restoration then enabled the composer without a login redirect. CSP did not prevent application styling, authentication, real API requests, image previews or persistent Cloudinary image delivery.
+
+The final run observed 97 application API requests, zero unexpected API origins, and zero unexpected page errors, console errors, HTTP failures or failed requests. Five frontend assets and 96 readable API response bodies were checked for configured credentials and secret-bearing patterns; zero matches. Both full dependency audits again found zero vulnerabilities.
+
+Cleanup: the functional scenario removed exactly two generated users, three posts and two Cloudinary images. The session-restoration scenario removed its one generated user and created zero posts. A separate Atlas read-only check verified zero matching synthetic users and posts across these two exact runs, selected database socialloop, and exactly posts and users collections.
+
+### Final release performance measurements
+
+| Measurement | Observed |
+|---|---:|
+| Initial observed health request | 168 ms |
+| Immediate warm health request | 84 ms |
+| Anonymous API feed | 136 ms |
+| Frontend HTML request | 523 ms |
+| Browser DOMContentLoaded | 350 ms |
+| Browser feed ready | 624 ms |
+| Text-only post submission to response | 268 ms |
+| Image-only post submission/upload to response | 1,535 ms |
+| Combined post submission/upload to response | 1,253 ms |
+| Like response | 251 ms |
+| Unlike response | 190 ms |
+| Optimistic like UI before request release | 52 ms |
+| Like release to response | 142 ms |
+| Optimistic comment UI before request release | 67 ms |
+| Comment release to response | 145 ms |
+
+The initial request was not a confirmed cold start. No confirmed cold sample was observed (SKIP). Warm and single-run observed measurements are not guarantees of future performance.
+
+Final total: 49 recorded checks, 47 PASS, 0 FAIL, 1 SKIP, 1 BLOCKED. The blocked item is anonymous GitHub accessibility (private repository; HTTP 404).

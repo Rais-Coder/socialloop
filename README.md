@@ -90,7 +90,7 @@ Likes store user ID, username and timestamp; comments add a unique ID and text. 
 
 ## Deployment
 
-The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). The frontend and backend have been deployed and passed hosted functional acceptance. Atlas and Cloudinary passed direct and hosted browser acceptance. Public repository visibility and redeployment of the latest local fixes require approval.
+The repository includes Render and Vercel configuration. Follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md). The frontend and backend have been deployed and passed hosted functional acceptance. Atlas and Cloudinary passed direct and hosted browser acceptance. Public repository visibility remains pending owner approval; the two fixes are deployed and verified.
 
 ## Limitations
 
@@ -143,6 +143,14 @@ The supplied private repository is configured as local origin: https://github.co
 
 The hosted browser scenario passed 36/36 functional checks; the independent unapproved-origin browser check also passed. The run used the actual Render backend for 96 observed API requests, scanned five frontend assets and 96 API responses with zero credential matches, and verified exact cleanup of two synthetic accounts, three posts and two Cloudinary images. Warm health was observed at 74 ms; browser feed ready at 394 ms; text post 249 ms; actual image post upload 1,498 ms. See docs/TEST_REPORT.md for all measurements and cold-start qualification.
 
-Two production findings have local fixes pending approved redeployment: authenticated controls wait for session restoration, and Vercel responses receive explicit CSP, nosniff, frame and referrer headers. Local regression suites passed (15 backend, 10 frontend, 2 isolated browser). Anonymous GitHub returns HTTP 404 while the repository remains private.
+The two production findings are resolved in the verified release: authenticated controls wait for session restoration, and deployed Vercel responses match the explicit CSP, nosniff, frame and referrer headers. Anonymous GitHub returns HTTP 404 while the repository remains private.
 
 To repeat deployed acceptance without launching localhost servers, run npm run verify:production in backend, then npm run test:production in frontend. The hosted test uses the ignored backend .env for checked, exact synthetic cleanup only. No deployment or visibility changes are performed by these commands.
+
+## Final release verification
+
+Remote main is 7fb21c2af82ccda8448d8021a960bb67f7db8d45, including fix commit 7c81cbdd86b9196ae073936b2870caa3a445a4448. All five referenced Vercel assets are byte-identical to the local production build with the deployed API URL. All configured headers match. Three production Playwright scenarios passed, including all 36 functional checks, unauthorized-origin CORS and delayed-session restoration. CSP allowed real API requests, authentication, Cloudinary images and styling. Release checks: 47 PASS, 0 FAIL, 1 SKIP (no confirmed cold start), 1 BLOCKED (private repository).
+
+The release verification observed 97 actual API requests, zero unexpected browser/network errors, and zero credential matches across five assets and 96 readable API responses. Final exact synthetic cleanup removed three users, three posts and two Cloudinary images. Atlas collection count remains exactly two.
+
+**Final verdict: NOT READY FOR SUBMISSION solely because GitHub remains private.** All technical release checks passed. The owner must change repository visibility and verify anonymous access.

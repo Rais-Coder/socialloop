@@ -1,10 +1,11 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./production",
-  testMatch:
-    process.env.SOCIALLOOP_CHARACTERIZE_SESSION_RACE === "true"
-      ? "**/session-race.spec.ts"
-      : ["**/acceptance.spec.ts", "**/cors.spec.ts"],
+  testMatch: [
+    "**/acceptance.spec.ts",
+    "**/cors.spec.ts",
+    "**/session-race.spec.ts",
+  ],
   timeout: 480000,
   workers: 1,
   expect: { timeout: 20000 },

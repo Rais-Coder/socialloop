@@ -13,7 +13,8 @@
     "dev:local": "tsx tests/local-server.ts",
     "seed:local": "tsx tests/seed-local.ts",
     "verify:services": "tsx tests/verify-services.ts",
-    "verify:production": "tsx tests/production-probe.ts"
+    "verify:production": "tsx tests/production-probe.ts",
+    "verify:release": "tsx tests/release-artifact.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

@@ -1,42 +1,41 @@
-# Final acceptance report
+# Final release acceptance report
 
-## Local status
+## Verdict: NOT READY FOR SUBMISSION
 
-PASS for the core assignment application: the full backend and frontend compile, lint and run locally. The isolated API test suite (15), React test suite (9) and two-user Playwright scenario (1) passed. MongoDB collection names were verified as posts and users. The browser scenario verified persistence, guest access and four requested viewport widths. Local file uploads and retrieval were also verified.
+All technical production acceptance checks passed. The repository remains private, and the mandatory public repository requirement is BLOCKED until the owner changes visibility and anonymous access is verified.
 
-The seven private reference files and environment files are excluded from Git. Both dependency audits report zero vulnerabilities.
+## Release identification
 
-## Deployment status
+- Production frontend: https://socialloop-demo.vercel.app
+- Production API: https://socialloop-api.onrender.com/api/v1
+- Production health: https://socialloop-api.onrender.com/health
+- Repository: https://github.com/Rais-Coder/socialloop
+- Actual remote main: 7fb21c2af82ccda8448d8021a960bb67f7db8d45
+- Session restoration and security headers fix: 7c81cbdd86b9196ae073936b2870caa3a445a4448, included in the remote release.
 
-BLOCKED for final submission. Vercel and Render are deployed, and hosted functional acceptance passed. The private GitHub repository requires publication approval; the local fixes for session restoration and frontend headers require redeployment and re-verification.
+A reproducible production build referenced the same five frontend assets as the deployed Vercel HTML. All five assets were byte-identical by SHA-256, and the four configured security headers matched the actual deployment exactly. The Render API health, CORS and full integration were verified; its public endpoint does not expose a separate Git commit attestation.
 
-## Limitations
+## Results
 
-Session tokens use sessionStorage with two-hour expiry. Embedded engagements are bounded. Popularity pagination shifts when counts change. Local runtime supports an isolated development database or the configured verified Atlas and Cloudinary services.
+| Category | PASS | FAIL | SKIP | BLOCKED |
+|---|---:|---:|---:|---:|
+| Hosted functional requirements | 36 | 0 | 0 | 0 |
+| Supplementary release/infrastructure/security/edge checks | 11 | 0 | 1 | 1 |
+| Total | 47 | 0 | 1 | 1 |
 
-Initial validated application commit: 6331687. Working directory, staged changes and committed history scans returned no leaks. Local startup and persistence after a server restart were verified. The local synthetic seed also ran successfully.
+All three hosted Playwright scenarios passed. In particular, the delayed-session release test confirmed that identity restoration hides guest controls until the real identity response arrives, then enables the composer without redirect. The deployed security headers include CSP, frame DENY, nosniff and explicit referrer policy, with no unexpected browser or network errors during the full hosted functional run.
 
-## Configured service follow-up
+The run observed 97 actual deployed API requests, zero unexpected origins, zero credential matches across five assets and 96 readable API response bodies, and zero unexpected console/page/HTTP/request errors. Both npm audits reported zero vulnerabilities.
 
-Actual Atlas connection passed (1,146 ms, ping 78 ms), verified socialloop database and exactly posts/users collections with readWrite permission. Cloudinary authenticated ping (812 ms), HTTPS upload delivery (HTTP 200) and diagnostic cleanup passed. Separate real Cloudinary browser acceptance with isolated MongoDB and combined real Atlas/Cloudinary browser acceptance both passed. Synthetic accounts, posts and cloud images were removed and absence verified.
+## Cleanup
 
-Normal local frontend and backend are running with the verified Atlas/Cloudinary configuration. Health, frontend and proxied public feed returned HTTP 200. The remaining blockers are GitHub publication approval and approved redeployment/re-verification of the two local fixes.
+The full browser scenario cleaned two uniquely generated users, three posts and two cloud images. The session restoration scenario cleaned one additional synthetic user and created no posts. A separate read-only Atlas verification confirmed zero matching exact synthetic users/posts and exactly posts/users collections in socialloop. No unrelated data was modified.
 
-## Final expanded acceptance
+## Remaining limitations
 
-Latest cloud preflight: Atlas PASS (569 ms connection, 81 ms ping); readWrite role and exactly users/posts collections verified. Cloudinary PASS (794 ms authenticated ping, HTTP 200 image delivery and verified deletion). Backend 15/15, frontend 9/9, isolated browser 1/1 and expanded real Atlas/Cloudinary browser 1/1 passed. The latter verified all 16 requested assertions, including immediate optimistic UI before server writes, concurrent duplicate likes, search and pagination. Exact generated accounts, posts and cloud images were removed. Two test-harness issues were corrected and interrupted test data was recovered by exact suffix.
+- GitHub is private (anonymous HTTP 404); only the owner can approve a visibility change.
+- Render Free cold-start latency was not measured because no actual cold start was confirmed.
+- JWTs are stored in sessionStorage and expire after two hours.
+- Embedded engagements are bounded and popularity cursor ordering may shift during concurrent activity.
 
-The private GitHub repository is configured as local origin. Repository visibility and deployment of the local fixes remain pending approval.
-
-
-## Hosted production acceptance
-
-Production frontend https://socialloop-demo.vercel.app and backend https://socialloop-api.onrender.com are accessible via HTTPS. Health and anonymous feed returned HTTP 200. Actual browser acceptance against those URLs passed all 36 functional checks, plus the separate unapproved-origin browser test. All observed application API requests targeted the deployed Render backend.
-
-The exact synthetic accounts, posts and Cloudinary images were removed; Atlas remains exactly posts and users. The initial stalled attempt and the separate session-restoration characterization also had exact-user cleanup verified. No unrelated production data was modified or removed.
-
-The hosted functional checklist contains 36 PASS and zero failures. An additional infrastructure/security/edge checklist contains 8 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. Both failures have local fixes with passing regressions: initial session restoration can prematurely route to login, and frontend security headers are absent. They require approved redeployment and hosted re-verification. Cold-start timing was skipped because no confirmed cold start occurred. The public GitHub requirement remains blocked (anonymous HTTP 404; private repository).
-
-Local regression after the fixes: backend 15 passed, frontend 10 passed, isolated browser 2 passed. Production builds, lint and npm audits passed. No credential matches were observed in five frontend assets or 96 API responses.
-
-Submission status: hosted functional acceptance PASS; final submission BLOCKED until public repository visibility and approved redeployment/re-verification of the local fixes.
+All local and production functional acceptance work is complete. Public repository visibility and anonymous accessibility verification remain the sole mandatory submission blocker.

@@ -7,7 +7,7 @@ import mongoose from "../../backend/node_modules/mongoose/index.js";
 const api = "https://socialloop-api.onrender.com/api/v1";
 const frontend = "https://socialloop-demo.vercel.app";
 
-test("characterize the currently deployed session-restoration race", async ({
+test("deployed session restoration protects authenticated interactions", async ({
   browser,
 }) => {
   config({ path: path.resolve("../backend/.env"), override: true });
@@ -18,7 +18,7 @@ test("characterize the currently deployed session-restoration race", async ({
   const suffix = randomBytes(8).toString("hex");
   const username = "smoke_a_" + suffix;
   const email = username + "@example.test";
-  console.log("Session-race smoke suffix: " + suffix);
+  console.log("Session-restoration smoke suffix: " + suffix);
   const page = await browser.newPage();
   let connected = false;
   let release = () => {};
@@ -50,27 +50,39 @@ test("characterize the currently deployed session-restoration race", async ({
       await route.continue();
     });
     const pending = page
-      .waitForResponse((response) => response.url() === api + "/auth/me", {
-        timeout: 15000,
-      })
+      .waitForResponse(
+        (response) =>
+          response.url() === api + "/auth/me" &&
+          response.request().method() === "GET",
+        {
+          timeout: 15000,
+        },
+      )
       .catch(() => undefined);
     try {
       await page.goto(frontend + "/");
-      await page
-        .getByPlaceholder("What's on your mind?")
-        .fill("Session restoration probe " + suffix);
-      await page.getByRole("button", { name: "Post", exact: true }).click();
+      await expect(page.getByRole("status")).toContainText("Restoring session");
       await expect(
-        page.getByRole("heading", { name: "Welcome back" }),
-      ).toBeVisible();
+        page.getByRole("button", { name: "Post", exact: true }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("link", { name: "Sign in", exact: true }),
+      ).toHaveCount(0);
       expect(await Post.countDocuments({ authorId: user!._id })).toBe(0);
-      console.log(
-        "Production defect reproduced: a valid stored session is treated as guest while identity restoration is pending.",
-      );
     } finally {
       release();
-      await pending;
     }
+    expect((await pending)?.status()).toBe(200);
+    await expect(page.locator('header a[href="/profile"]')).toBeVisible();
+    await expect(page.getByPlaceholder("What's on your mind?")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Post", exact: true }),
+    ).toBeEnabled();
+    expect(new URL(page.url()).pathname).toBe("/");
+    expect(await Post.countDocuments({ authorId: user!._id })).toBe(0);
+    console.log(
+      "Deployed restoration PASS: pending identity hides guest controls; restored session enables composer without redirect.",
+    );
   } finally {
     release();
     await page.close();
@@ -84,7 +96,7 @@ test("characterize the currently deployed session-restoration race", async ({
         }
         expect(await User.countDocuments({ username, email })).toBe(0);
         console.log(
-          "Session-race characterization cleanup: exact generated user removed, no posts created.",
+          "Session-restoration cleanup: exact generated user removed, no posts created.",
         );
       } finally {
         await mongoose.disconnect();

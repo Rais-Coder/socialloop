@@ -70,15 +70,26 @@ Reproduce the 36 functional browser checks and separate CORS test from frontend:
 
     npm run test:production
 
-The hosted suite uses the actual deployed URLs and uniquely generated synthetic accounts. It verifies their records through the configured Atlas connection, removes only their posts/accounts and images, and records credential-safe results under ignored .dist. An interrupted smoke suffix can be recovered with the exact-suffix tool documented above. Never invoke destructive isolated suites against production.
+The hosted suite uses the actual deployed URLs, includes the delayed-session restoration release check and uses uniquely generated synthetic accounts. It verifies their records through the configured Atlas connection, removes only their posts/accounts and images, and records credential-safe results under ignored .dist. An interrupted smoke suffix can be recovered with the exact-suffix tool documented above. Never invoke destructive isolated suites against production.
 
-The pre-fix session-restoration defect can be characterized separately before redeployment by setting SOCIALLOOP_CHARACTERIZE_SESSION_RACE=true and running the production test command. This diagnostic reproduces the incorrect login redirect with a deliberately held real identity request and removes the exact generated user. It is excluded from normal acceptance; after deploying the fix, use normal acceptance and the local delayed-restoration regression.
+## Final release verification
 
-## Local fixes awaiting deployment approval
+The owner published the intended commits. origin/main was confirmed as 7fb21c2af82ccda8448d8021a960bb67f7db8d45. The frontend fix commit 7c81cbdd86b9196ae073936b2870caa3a445a4448 is included. All five unique frontend assets from the deployed HTML match the local production build byte-for-byte, and deployed security headers match vercel.json. The hosted functional, unauthorized-origin CORS and delayed-session tests all passed. No further redeployment is required for either fix.
 
-1. Session restoration status prevents guest interaction until the existing JWT identity request completes.
-2. Vercel configuration adds CSP, nosniff, frame protection and referrer policy.
+To reproduce release artifact verification on Windows:
 
-Both fixes passed local regression tests. Do not push or redeploy until the owner approves. After approved redeployment, repeat infrastructure and hosted browser checks, verify the new security headers and verify authenticated controls remain unavailable until restoration completes. The GitHub repository must be publicly accessible for submission; anonymous access currently returns HTTP 404, and changing visibility needs approval.
+    cd frontend
+    $env:VITE_API_URL='https://socialloop-api.onrender.com/api/v1'
+    npm run build
+    cd ../backend
+    npm run verify:release
 
-Render free-tier cold starts can affect latency. The acceptance run observed warm requests and no confirmed cold-start sample; see TEST_REPORT.md for measured timings.
+To repeat hosted checks:
+
+    npm run verify:production
+    cd ../frontend
+    npm run test:production
+
+The release artifact command checks actual headers and SHA-256 asset equality against the built frontend; the hosted tests use exact synthetic record cleanup. For local isolated browser tests, rebuild frontend without the production VITE_API_URL variable first.
+
+Public GitHub access remains blocked (anonymous HTTP 404). The owner must make the repository public and verify anonymous access before submission. Do not change visibility or push documentation updates without approval.

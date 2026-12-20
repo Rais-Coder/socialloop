@@ -40,56 +40,57 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | Concurrent engagement consistency | PASS | Parallel API likes and comments |
 | Structured reusable code | PASS | Distinct frontend pages/components/hooks and backend models/app/server |
 | Cloudinary hosted image upload | PASS | Authenticated ping, HTTP 200 delivery, diagnostic removal and browser acceptance with both isolated MongoDB and actual Atlas |
-| Public two-user hosted functional acceptance | PASS | All 36 deployed functional checks passed; public repository and redeployment of local fixes pending |
+| Public two-user hosted functional acceptance | PASS | All 36 release checks passed; public repository visibility pending |
 
 The isolated suites continue to use MongoDB Memory Server. The expanded real Atlas/Cloudinary browser scenario passed on December 20 (31.8 seconds), including pre-write optimistic checks, duplicate likes, search, pagination and exact collections. Its exact synthetic records and cloud images were cleaned up.
 
-## Hosted production checklist
 
-The final functional browser scenario used the actual deployed Vercel frontend and Render backend, with exact synthetic data cleanup. These timings are per-check elapsed durations, not performance benchmarks.
+## Final released production checklist
+
+The final release was verified against the actual Vercel frontend and Render backend on December 20. All 36 functional checks passed after the session-restoration and security-header fixes were deployed. These timings are per-check elapsed durations, not performance benchmarks.
 
 | # | Hosted requirement | Status | Elapsed |
 |---|---|---|---:|
-| 1 | Anonymous public feed | PASS | 403 ms |
-| 2 | Two synthetic registrations | PASS | 5,491 ms |
-| 3 | Login and logout | PASS | 7,330 ms |
-| 4 | Duplicate registration | PASS | 5,034 ms |
-| 5 | Invalid credentials | PASS | 2,502 ms |
-| 6 | Authentication refresh persistence | PASS | 427 ms |
-| 7 | Text-only post | PASS | 537 ms |
-| 8 | Image-only post | PASS | 1,821 ms |
-| 9 | Combined post | PASS | 1,288 ms |
-| 10 | Empty post rejection | PASS | 457 ms |
-| 11 | Real Cloudinary HTTPS delivery | PASS | 2,523 ms |
-| 12 | Cross-user feed | PASS | 933 ms |
-| 13 | Author username | PASS | 3 ms |
-| 14 | Like and unlike | PASS | 439 ms |
-| 15 | Duplicate like prevention | PASS | 1,170 ms |
-| 16 | Optimistic like before write | PASS | 214 ms |
-| 17 | Comment creation | PASS | 603 ms |
-| 18 | Comment username | PASS | 10 ms |
+| 1 | Anonymous public feed | PASS | 629 ms |
+| 2 | Two synthetic registrations | PASS | 6,316 ms |
+| 3 | Login and logout | PASS | 6,310 ms |
+| 4 | Duplicate registration | PASS | 4,337 ms |
+| 5 | Invalid credentials | PASS | 2,576 ms |
+| 6 | Authentication refresh persistence | PASS | 432 ms |
+| 7 | Text-only post | PASS | 1,171 ms |
+| 8 | Image-only post | PASS | 1,862 ms |
+| 9 | Combined post | PASS | 1,623 ms |
+| 10 | Empty post rejection | PASS | 482 ms |
+| 11 | Real Cloudinary HTTPS delivery | PASS | 2,478 ms |
+| 12 | Cross-user feed | PASS | 953 ms |
+| 13 | Author username | PASS | 4 ms |
+| 14 | Like and unlike | PASS | 447 ms |
+| 15 | Duplicate like prevention | PASS | 1,186 ms |
+| 16 | Optimistic like before write | PASS | 200 ms |
+| 17 | Comment creation | PASS | 585 ms |
+| 18 | Comment username | PASS | 11 ms |
 | 19 | Optimistic comment before write | PASS | 0 ms |
-| 20 | Engagement refresh persistence | PASS | 289 ms |
-| 21 | Username and content search | PASS | 1,129 ms |
-| 22 | Cursor pagination and Load More | PASS | 1,656 ms |
-| 23 | Popularity sorting | PASS | 1,013 ms |
-| 24 | Post detail navigation | PASS | 299 ms |
-| 25 | Profile | PASS | 588 ms |
-| 26 | Dark/light theme | PASS | 145 ms |
-| 27 | Direct route refresh | PASS | 412 ms |
-| 28 | Unauthorized mutations | PASS | 205 ms |
-| 29 | Invalid input and file validation | PASS | 1,369 ms |
-| 30 | Four responsive viewports | PASS | 273 ms |
-| 31 | Mobile navigation | PASS | 299 ms |
+| 20 | Engagement refresh persistence | PASS | 366 ms |
+| 21 | Username and content search | PASS | 1,254 ms |
+| 22 | Cursor pagination and Load More | PASS | 2,380 ms |
+| 23 | Popularity sorting | PASS | 1,272 ms |
+| 24 | Post detail navigation | PASS | 907 ms |
+| 25 | Profile | PASS | 590 ms |
+| 26 | Dark/light theme | PASS | 328 ms |
+| 27 | Direct route refresh | PASS | 1,595 ms |
+| 28 | Unauthorized mutations | PASS | 200 ms |
+| 29 | Invalid input and file validation | PASS | 1,557 ms |
+| 30 | Four responsive viewports | PASS | 1,047 ms |
+| 31 | Mobile navigation | PASS | 509 ms |
 | 32 | Browser console/network health | PASS | 1 ms |
-| 33 | Loading, empty, error states | PASS | 8,309 ms |
-| 34 | Exactly two collections | PASS | 8 ms |
+| 33 | Loading, empty, error states | PASS | 8,387 ms |
+| 34 | Exactly two collections | PASS | 9 ms |
 | 35 | Stored engagement and usernames | PASS | 9 ms |
-| 36 | Persistent images after refresh | PASS | 2,736 ms |
+| 36 | Persistent images after refresh | PASS | 2,786 ms |
 
 **Functional checks: 36 PASS, 0 FAIL, 0 SKIP, 0 BLOCKED.**
 
-Additional checks:
+Supplementary release checks:
 
 | Check | Result |
 |---|---|
@@ -101,9 +102,10 @@ Additional checks:
 | Deployed backend request origin | PASS |
 | Backend security headers | PASS |
 | Credential scan of loaded bundles and API responses | PASS |
-| Frontend security-header completeness | FAIL (local headers added; redeployment pending) |
-| Immediate post action during session restoration | FAIL (reproduced on hosted pre-fix build; local fix passes regression) |
+| Frontend security-header completeness | PASS (all four intended headers match exactly) |
+| Immediate post action during session restoration | PASS (guest controls hidden until real identity restored) |
 | Anonymous GitHub repository access | BLOCKED (private; HTTP 404) |
 | Confirmed Render cold-start timing | SKIP (no confirmed cold start observed) |
+| Remote main and deployed frontend artifact match | PASS (origin/main 7fb21c2; all five assets byte-identical) |
 
-Across these two checklists: 44 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. The two failures are deployed-version issues with local fixes. Public GitHub access requires owner approval.
+Final total across both checklists: **47 PASS, 0 FAIL, 1 SKIP, 1 BLOCKED (49 checks)**. The only mandatory submission blocker is private GitHub visibility.
