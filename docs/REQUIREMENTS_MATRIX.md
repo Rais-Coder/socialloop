@@ -22,9 +22,9 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | 16 | Immediate updates | PASS | Isolated optimistic rollback tests; real browser verifies pending state before API write and zero DB counts while requests are held |
 | 17 | Exactly two MongoDB collections | PASS | listCollections returns posts and users |
 | 18 | Separate frontend and backend | PASS | Separate directories and lockfiles |
-| 19 | Public GitHub repository | BLOCKED | Private repository provided and local origin configured; publication approval pending |
-| 20 | Vercel frontend | BLOCKED | Deployment approval and configuration |
-| 21 | Render backend | BLOCKED | Deployment approval and configuration |
+| 19 | Public GitHub repository | BLOCKED | User confirms private repository; anonymous HTTPS access returned HTTP 404 |
+| 20 | Vercel frontend | PASS | Deployed Vercel frontend HTTP 200, hosted browser checks passed |
+| 21 | Render backend | PASS | Deployed Render health HTTP 200, authenticated production API checks passed |
 | 22 | MongoDB Atlas | PASS | Actual socialloop database connected, ping 81 ms, readWrite role verified, posts/users collections listed |
 
 ## Bonus and extended requirements
@@ -40,6 +40,70 @@ Local evidence is distinguished from hosted acceptance. PASS means verified in t
 | Concurrent engagement consistency | PASS | Parallel API likes and comments |
 | Structured reusable code | PASS | Distinct frontend pages/components/hooks and backend models/app/server |
 | Cloudinary hosted image upload | PASS | Authenticated ping, HTTP 200 delivery, diagnostic removal and browser acceptance with both isolated MongoDB and actual Atlas |
-| Public release and two-user hosted acceptance | BLOCKED | Deployment approval |
+| Public two-user hosted functional acceptance | PASS | All 36 deployed functional checks passed; public repository and redeployment of local fixes pending |
 
 The isolated suites continue to use MongoDB Memory Server. The expanded real Atlas/Cloudinary browser scenario passed on December 20 (31.8 seconds), including pre-write optimistic checks, duplicate likes, search, pagination and exact collections. Its exact synthetic records and cloud images were cleaned up.
+
+## Hosted production checklist
+
+The final functional browser scenario used the actual deployed Vercel frontend and Render backend, with exact synthetic data cleanup. These timings are per-check elapsed durations, not performance benchmarks.
+
+| # | Hosted requirement | Status | Elapsed |
+|---|---|---|---:|
+| 1 | Anonymous public feed | PASS | 403 ms |
+| 2 | Two synthetic registrations | PASS | 5,491 ms |
+| 3 | Login and logout | PASS | 7,330 ms |
+| 4 | Duplicate registration | PASS | 5,034 ms |
+| 5 | Invalid credentials | PASS | 2,502 ms |
+| 6 | Authentication refresh persistence | PASS | 427 ms |
+| 7 | Text-only post | PASS | 537 ms |
+| 8 | Image-only post | PASS | 1,821 ms |
+| 9 | Combined post | PASS | 1,288 ms |
+| 10 | Empty post rejection | PASS | 457 ms |
+| 11 | Real Cloudinary HTTPS delivery | PASS | 2,523 ms |
+| 12 | Cross-user feed | PASS | 933 ms |
+| 13 | Author username | PASS | 3 ms |
+| 14 | Like and unlike | PASS | 439 ms |
+| 15 | Duplicate like prevention | PASS | 1,170 ms |
+| 16 | Optimistic like before write | PASS | 214 ms |
+| 17 | Comment creation | PASS | 603 ms |
+| 18 | Comment username | PASS | 10 ms |
+| 19 | Optimistic comment before write | PASS | 0 ms |
+| 20 | Engagement refresh persistence | PASS | 289 ms |
+| 21 | Username and content search | PASS | 1,129 ms |
+| 22 | Cursor pagination and Load More | PASS | 1,656 ms |
+| 23 | Popularity sorting | PASS | 1,013 ms |
+| 24 | Post detail navigation | PASS | 299 ms |
+| 25 | Profile | PASS | 588 ms |
+| 26 | Dark/light theme | PASS | 145 ms |
+| 27 | Direct route refresh | PASS | 412 ms |
+| 28 | Unauthorized mutations | PASS | 205 ms |
+| 29 | Invalid input and file validation | PASS | 1,369 ms |
+| 30 | Four responsive viewports | PASS | 273 ms |
+| 31 | Mobile navigation | PASS | 299 ms |
+| 32 | Browser console/network health | PASS | 1 ms |
+| 33 | Loading, empty, error states | PASS | 8,309 ms |
+| 34 | Exactly two collections | PASS | 8 ms |
+| 35 | Stored engagement and usernames | PASS | 9 ms |
+| 36 | Persistent images after refresh | PASS | 2,736 ms |
+
+**Functional checks: 36 PASS, 0 FAIL, 0 SKIP, 0 BLOCKED.**
+
+Additional checks:
+
+| Check | Result |
+|---|---|
+| HTTPS frontend availability | PASS |
+| HTTPS backend health | PASS |
+| Anonymous API feed | PASS |
+| Intended CORS origin and preflight | PASS |
+| Unauthorized-origin browser access | PASS (blocked as expected) |
+| Deployed backend request origin | PASS |
+| Backend security headers | PASS |
+| Credential scan of loaded bundles and API responses | PASS |
+| Frontend security-header completeness | FAIL (local headers added; redeployment pending) |
+| Immediate post action during session restoration | FAIL (reproduced on hosted pre-fix build; local fix passes regression) |
+| Anonymous GitHub repository access | BLOCKED (private; HTTP 404) |
+| Confirmed Render cold-start timing | SKIP (no confirmed cold start observed) |
+
+Across these two checklists: 44 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. The two failures are deployed-version issues with local fixes. Public GitHub access requires owner approval.

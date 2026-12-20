@@ -23,3 +23,14 @@ Bearer tokens stored in sessionStorage remain accessible to JavaScript. Logout r
 ## Gitleaks evidence
 
 Working directory scan: PASS, no leaks found. Staged changes scan: PASS, no leaks found. Committed history scan of the initial application commit: PASS, no leaks found. All seven reference filenames and ignored secret/local-storage paths were checked with git check-ignore.
+
+
+## Deployed production security verification
+
+The Render API returned HTTPS and Helmet headers: X-Content-Type-Options nosniff, X-Frame-Options SAMEORIGIN, Strict-Transport-Security, Content-Security-Policy and Referrer-Policy no-referrer. The allowed preflight returned HTTP 204 with the intended frontend origin and authorization/content-type allowed. Requests/preflights carrying an unrelated origin returned the configured Vercel origin rather than the unrelated origin; the separate Chromium cross-origin probe confirmed access was blocked by the browser.
+
+The deployed frontend responded over HTTPS with HSTS. CSP, clickjacking protection, nosniff and an explicit referrer policy were absent from the observed Vercel response. Local vercel.json now defines these headers, including a CSP allowing the deployed Render API and HTTPS/blob/data images used by the application. A local production-build regression passed. Deployment verification of these new headers is pending approval and redeployment.
+
+The hosted browser confirmed 96 actual API requests used the Render API origin, with no unexpected origin, page error, unexpected console error, failed request or HTTP failure. Five frontend assets and 96 observed API response bodies were scanned for configured credential values and secret-bearing patterns with no matches. Authentication and unauthorized mutation tests passed. Delayed session restoration could temporarily expose guest controls to an authenticated user; the local restoration gate and regression test address that behavior.
+
+The interrupted hosted test accounts, final successful smoke accounts/posts and Cloudinary images, and independent session-race characterization account were all cleaned up by exact generated identity. No unrelated data was deleted, and Atlas still has exactly posts and users.

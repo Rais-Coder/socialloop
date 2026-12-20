@@ -8,7 +8,7 @@ The seven private reference files and environment files are excluded from Git. B
 
 ## Deployment status
 
-BLOCKED for public submission. GitHub publication, Vercel frontend and Render backend require publication approval. Atlas and Cloudinary direct connectivity and combined real-service two-user browser acceptance passed. The exact synthetic accounts, posts and uploaded images were removed and absence verified. Public hosted acceptance remains outstanding.
+BLOCKED for final submission. Vercel and Render are deployed, and hosted functional acceptance passed. The private GitHub repository requires publication approval; the local fixes for session restoration and frontend headers require redeployment and re-verification.
 
 ## Limitations
 
@@ -20,10 +20,23 @@ Initial validated application commit: 6331687. Working directory, staged changes
 
 Actual Atlas connection passed (1,146 ms, ping 78 ms), verified socialloop database and exactly posts/users collections with readWrite permission. Cloudinary authenticated ping (812 ms), HTTPS upload delivery (HTTP 200) and diagnostic cleanup passed. Separate real Cloudinary browser acceptance with isolated MongoDB and combined real Atlas/Cloudinary browser acceptance both passed. Synthetic accounts, posts and cloud images were removed and absence verified.
 
-Normal local frontend and backend are running with the verified Atlas/Cloudinary configuration. Health, frontend and proxied public feed returned HTTP 200. The remaining blockers are GitHub publication approval and public Render/Vercel deployment and acceptance.
+Normal local frontend and backend are running with the verified Atlas/Cloudinary configuration. Health, frontend and proxied public feed returned HTTP 200. The remaining blockers are GitHub publication approval and approved redeployment/re-verification of the two local fixes.
 
 ## Final expanded acceptance
 
 Latest cloud preflight: Atlas PASS (569 ms connection, 81 ms ping); readWrite role and exactly users/posts collections verified. Cloudinary PASS (794 ms authenticated ping, HTTP 200 image delivery and verified deletion). Backend 15/15, frontend 9/9, isolated browser 1/1 and expanded real Atlas/Cloudinary browser 1/1 passed. The latter verified all 16 requested assertions, including immediate optimistic UI before server writes, concurrent duplicate likes, search and pagination. Exact generated accounts, posts and cloud images were removed. Two test-harness issues were corrected and interrupted test data was recovered by exact suffix.
 
-The private GitHub repository is configured as local origin. Publication, Render/Vercel deployment and public acceptance remain pending approval.
+The private GitHub repository is configured as local origin. Repository visibility and deployment of the local fixes remain pending approval.
+
+
+## Hosted production acceptance
+
+Production frontend https://socialloop-demo.vercel.app and backend https://socialloop-api.onrender.com are accessible via HTTPS. Health and anonymous feed returned HTTP 200. Actual browser acceptance against those URLs passed all 36 functional checks, plus the separate unapproved-origin browser test. All observed application API requests targeted the deployed Render backend.
+
+The exact synthetic accounts, posts and Cloudinary images were removed; Atlas remains exactly posts and users. The initial stalled attempt and the separate session-restoration characterization also had exact-user cleanup verified. No unrelated production data was modified or removed.
+
+The hosted functional checklist contains 36 PASS and zero failures. An additional infrastructure/security/edge checklist contains 8 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. Both failures have local fixes with passing regressions: initial session restoration can prematurely route to login, and frontend security headers are absent. They require approved redeployment and hosted re-verification. Cold-start timing was skipped because no confirmed cold start occurred. The public GitHub requirement remains blocked (anonymous HTTP 404; private repository).
+
+Local regression after the fixes: backend 15 passed, frontend 10 passed, isolated browser 2 passed. Production builds, lint and npm audits passed. No credential matches were observed in five frontend assets or 96 API responses.
+
+Submission status: hosted functional acceptance PASS; final submission BLOCKED until public repository visibility and approved redeployment/re-verification of the local fixes.

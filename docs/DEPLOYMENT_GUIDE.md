@@ -21,7 +21,7 @@ Local development can use npm run dev:local, or LOCAL_IMAGE_STORAGE=true with a 
 
 Free-tier backend cold starts may increase first-request latency. The frontend API timeout is 60 seconds.
 
-Public release requires approval. Atlas and Cloudinary preflight and combined local-browser acceptance passed.
+The Vercel frontend and Render backend have been deployed. Repository visibility and additional deployments require approval. Atlas and Cloudinary preflight and combined local-browser acceptance passed.
 
 ## Real service preflight
 
@@ -50,3 +50,35 @@ Every controlled smoke test prints its random suffix before creating data. If a 
     npx tsx tests/cleanup-smoke.ts <exact-suffix>
 
 The recovery tool verifies the configured socialloop database, restricts accounts to the two exact generated username/email pairs, finds only their posts and removes only their Cloudinary images. It verifies zero matching users/posts and confirms image deletion. It does not drop collections or the database.
+
+
+## Existing production deployment
+
+- Frontend: https://socialloop-demo.vercel.app
+- Backend: https://socialloop-api.onrender.com
+- API base: https://socialloop-api.onrender.com/api/v1
+- Health: https://socialloop-api.onrender.com/health
+- GitHub: https://github.com/Rais-Coder/socialloop (private)
+
+Maintainer-reported deployment configuration: Render Free instance in Singapore (512 MB), Node.js 22.20.0, Vercel Hobby with Vite, Atlas socialloop, Cloudinary and LOCAL_IMAGE_STORAGE=false. Black-box acceptance confirmed the URLs, actual configured cloud service writes, HTTPS and production CORS. The provider dashboard settings were supplied by the maintainer, not directly inspected.
+
+Reproduce infrastructure checks from backend:
+
+    npm run verify:production
+
+Reproduce the 36 functional browser checks and separate CORS test from frontend:
+
+    npm run test:production
+
+The hosted suite uses the actual deployed URLs and uniquely generated synthetic accounts. It verifies their records through the configured Atlas connection, removes only their posts/accounts and images, and records credential-safe results under ignored .dist. An interrupted smoke suffix can be recovered with the exact-suffix tool documented above. Never invoke destructive isolated suites against production.
+
+The pre-fix session-restoration defect can be characterized separately before redeployment by setting SOCIALLOOP_CHARACTERIZE_SESSION_RACE=true and running the production test command. This diagnostic reproduces the incorrect login redirect with a deliberately held real identity request and removes the exact generated user. It is excluded from normal acceptance; after deploying the fix, use normal acceptance and the local delayed-restoration regression.
+
+## Local fixes awaiting deployment approval
+
+1. Session restoration status prevents guest interaction until the existing JWT identity request completes.
+2. Vercel configuration adds CSP, nosniff, frame protection and referrer policy.
+
+Both fixes passed local regression tests. Do not push or redeploy until the owner approves. After approved redeployment, repeat infrastructure and hosted browser checks, verify the new security headers and verify authenticated controls remain unavailable until restoration completes. The GitHub repository must be publicly accessible for submission; anonymous access currently returns HTTP 404, and changing visibility needs approval.
+
+Render free-tier cold starts can affect latency. The acceptance run observed warm requests and no confirmed cold-start sample; see TEST_REPORT.md for measured timings.

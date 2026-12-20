@@ -15,7 +15,7 @@ Executed on December 20, 2026 using Node.js 22 on Windows.
 | Real Cloudinary authentication, upload, delivery, cleanup | PASS | Authenticated ping 812 ms (final run), HTTPS HTTP 200; verified diagnostic removal |
 | Atlas connectivity | PASS | Connected 1,146 ms, ping 78 ms; socialloop database, readWrite role, posts and users |
 | Combined Atlas/Cloudinary two-user acceptance | PASS | 1 browser scenario, 40.3 seconds; exact synthetic data and two Cloudinary images removed |
-| Public hosted two-user acceptance | BLOCKED | deployment pending |
+| Public hosted two-user acceptance | PASS | Final production functional suite 36/36; separate infrastructure and edge findings documented below |
 
 Backend tests use MongoDB Memory Server and verify listCollections contains only posts and users. Tests cover health, authentication, duplicates, invalid credentials, protected routes, post types, image limits, search, cursor pagination, popularity, concurrent likes, counts, comments, profile data and invalid IDs.
 
@@ -53,3 +53,54 @@ Normal entry-point verification: npm run dev using the corrected ignored backend
 - Expanded real-service Playwright: 1/1 passed (31.8 seconds; 35.6 seconds overall). It verified signup/login, three post types, real HTTPS image retrieval, guest feed, cross-user engagement, optimistic likes/comments before network requests reached the server, DB counts still zero at that point, five concurrent duplicate likes leaving one embedded like, unlike and relike, refresh persistence, usernames and counts, search by unique author, three one-item cursor pages with no duplicates or omissions, browser search, unauthorized actions, four viewport widths, and exact collection names before and after cleanup.
 - Initial test-harness failures involved a premature preview-clear assertion and a prematurely removed Playwright route. The first run cleaned its exact generated data. The interrupted second run was recovered using its exact suffix: two users, three posts and two images removed; zero matching users/posts remained. Both issues were corrected before the final passing run.
 - Final smoke cleanup: exact generated accounts, posts and cloud images removed and absence verified.
+
+
+## Final hosted production acceptance ? December 20, 2026
+
+- Production frontend: https://socialloop-demo.vercel.app
+- Production backend: https://socialloop-api.onrender.com
+- API: https://socialloop-api.onrender.com/api/v1
+- Health: https://socialloop-api.onrender.com/health
+- GitHub: https://github.com/Rais-Coder/socialloop (private; anonymous HTTP 404)
+
+The final hosted browser scenario passed all 36 functional checks in 54.4 seconds (56.7 seconds overall). A separate hosted CORS browser test passed in 545 ms and verified that an unapproved browser origin could not read the API. The exact per-requirement results are in REQUIREMENTS_MATRIX.md.
+
+The scenario observed 96 actual requests to the deployed backend and no unexpected API origins. Zero unexpected page errors, console errors, HTTP failures or failed network requests were recorded. Five frontend assets and 96 API response bodies were checked against configured credential values and secret-bearing patterns; zero matches were found.
+
+The first hosted attempt stalled after account setup because the initial authenticated action occurred before identity restoration. It was stopped and its two exact synthetic accounts were removed (zero posts/images created). A separate deployed-version characterization delayed the real identity request while a valid session token was present and reproduced the incorrect login redirect. That characterization removed its single generated user and created no posts. The final functional run explicitly waited for identity restoration. A local fix now shows a restoration status until the identity request settles, and its regression test passed. This fix is not yet deployed.
+
+Final successful hosted run cleanup: two generated users, three posts and two Cloudinary images removed; exact account/post absence and cloud image deletion verified. Atlas still contains exactly posts and users.
+
+### Production performance
+
+These are observed single-run durations on December 20, in milliseconds. The initial health calls were not confirmed cold starts; subsequent immediate health calls were warm observations. No confirmed cold start was observed, so cold-start latency is SKIP.
+
+| Measurement | Observed |
+|---|---:|
+| Initial observed health (first probe) | 177 ms |
+| Immediate warm health (first probe) | 78 ms |
+| Initial observed health (repeat probe) | 138 ms |
+| Immediate warm health (repeat probe) | 74 ms |
+| Anonymous API feed (repeat probe) | 136 ms |
+| Frontend initial HTML request (repeat probe) | 40 ms |
+| Browser DOMContentLoaded | 158 ms |
+| Browser feed ready | 394 ms |
+| Text post submission to response | 249 ms |
+| Image-only submission/upload to response | 1,498 ms |
+| Combined post submission/upload to response | 965 ms |
+| Like submission to response | 260 ms |
+| Unlike submission to response | 170 ms |
+| Optimistic like UI before releasing request | 60 ms |
+| Like request release to real response | 147 ms |
+| Optimistic comment UI before releasing request | 91 ms |
+| Comment request release to real response | 142 ms |
+
+Render free-tier cold starts may be longer than the observed warm requests. The comment measurement begins after releasing the deliberately held real request; it excludes the artificial hold. The pagination browser check forwarded a real API request with a one-item limit for the unique synthetic author, and traversed three pages without omissions or duplicates.
+
+### Local regressions after production findings
+
+Backend 15/15 tests passed. Frontend 10/10 tests passed, including a delayed-session restoration regression. Isolated browser 2/2 tests passed: the two-user flow and a built-frontend regression under the proposed Vercel security headers. Both production builds, ESLint and full npm audits passed with zero vulnerabilities.
+
+The proposed Vercel security headers address the observed absent frontend CSP, frame protection, nosniff and explicit referrer policy. They passed a local production-build regression but remain unverified on the public deployment until approved redeployment.
+
+Host functional checks: 36 PASS. Supplementary infrastructure/security/edge checks: 8 PASS, 2 FAIL (local fixes pending redeployment), 1 SKIP (confirmed cold start), 1 BLOCKED (public GitHub). Total recorded checks: 48, with 44 PASS, 2 FAIL, 1 SKIP and 1 BLOCKED. The separate successful CORS and defect-characterization Playwright scenarios support these supplementary results.
