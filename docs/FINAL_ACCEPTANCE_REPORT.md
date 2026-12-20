@@ -13,3 +13,5 @@ BLOCKED for public submission. GitHub publication, Vercel frontend, Render backe
 ## Limitations
 
 Session tokens use sessionStorage with two-hour expiry. Embedded engagements are bounded. Popularity pagination shifts when counts change. Local runtime uses a dedicated isolated database and optional local file storage; hosted deployments require Atlas and Cloudinary.
+
+Initial validated application commit: 6331687. Working directory, staged changes and committed history scans returned no leaks. Local startup and persistence after a server restart were verified. The local synthetic seed also ran successfully.

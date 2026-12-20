@@ -19,3 +19,7 @@ Production and development npm audits returned zero vulnerabilities in both pack
 ## Residual limitations
 
 Bearer tokens stored in sessionStorage remain accessible to JavaScript. Logout removes the token locally, while existing issued tokens expire naturally. Image signatures identify supported formats; hosted storage still needs verification. The bounded embedded arrays are appropriate for internship-scale use. Production image storage requires Cloudinary and the hosted database requires Atlas.
+
+## Gitleaks evidence
+
+Working directory scan: PASS, no leaks found. Staged changes scan: PASS, no leaks found. Committed history scan of the initial application commit: PASS, no leaks found. All seven reference filenames and ignored secret/local-storage paths were checked with git check-ignore.

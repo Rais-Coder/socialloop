@@ -27,3 +27,5 @@ Initial failures included a missing matching Chromium binary, accessibility test
 
 
 Local persistence smoke: the previously created post and actual uploaded file remained accessible after restarting the local database/API. The optional seed script successfully created two fictional users, three post types, one like and one comment.
+
+Gitleaks working tree, staged changes and initial committed history: PASS (no leaks).
