@@ -229,3 +229,26 @@ it("logs out and clears the session", async () => {
   await screen.findByText("No posts yet");
   expect(sessionStorage.getItem("socialloop.token")).toBeNull();
 });
+
+it("waits for session restoration before enabling authenticated interactions", async () => {
+  sessionStorage.setItem("socialloop.token", "synthetic");
+  let restore: (value: unknown) => void = () => {};
+  vi.spyOn(api, "get").mockImplementation((url) =>
+    url === "/auth/me"
+      ? new Promise((resolve) => {
+          restore = resolve;
+        })
+      : Promise.resolve({ data: { items: [], nextCursor: null } }),
+  );
+  mount();
+  await screen.findByText("Restoring session...");
+  expect(
+    screen.queryByRole("button", { name: "Post", exact: true }),
+  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
+  restore({
+    data: { id: "restored", username: "alice", email: "alice@example.test" },
+  });
+  await screen.findByRole("button", { name: "Post", exact: true });
+  expect(screen.queryByText("Restoring session...")).toBeNull();
+});

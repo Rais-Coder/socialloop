@@ -2,7 +2,13 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ThemeProvider, createTheme, CssBaseline } from "@mui/material";
+import {
+  ThemeProvider,
+  createTheme,
+  CssBaseline,
+  Stack,
+  CircularProgress,
+} from "@mui/material";
 import { api, type User } from "./api";
 import { Auth } from "./context/auth";
 import { Shell } from "./layouts/Shell";
@@ -12,19 +18,37 @@ export function App() {
   const [dark, setDark] = useState(
       () => localStorage.getItem("socialloop.theme") !== "light",
     ),
-    [user, setUser] = useState<User | null>(null);
+    [user, setUser] = useState<User | null>(null),
+    [restoring, setRestoring] = useState(() =>
+      Boolean(sessionStorage.getItem("socialloop.token")),
+    );
   useEffect(() => {
-    const expire = () => setUser(null);
+    let active = true;
+    const expire = () => {
+      setUser(null);
+      setRestoring(false);
+    };
     window.addEventListener("socialloop:expired", expire);
-    if (sessionStorage.getItem("socialloop.token"))
+    if (sessionStorage.getItem("socialloop.token")) {
       api
         .get<User>("/auth/me")
-        .then((r) => setUser(r.data))
+        .then((r) => {
+          if (active) setUser(r.data);
+        })
         .catch(() => {
-          sessionStorage.removeItem("socialloop.token");
-          setUser(null);
+          if (active) {
+            sessionStorage.removeItem("socialloop.token");
+            setUser(null);
+          }
+        })
+        .finally(() => {
+          if (active) setRestoring(false);
         });
-    return () => window.removeEventListener("socialloop:expired", expire);
+    } else setRestoring(false);
+    return () => {
+      active = false;
+      window.removeEventListener("socialloop:expired", expire);
+    };
   }, []);
   const theme = createTheme({
     palette: {
@@ -63,13 +87,29 @@ export function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Auth.Provider value={{ user, setUser }}>
-        <Shell
-          dark={dark}
-          toggle={() => {
-            localStorage.setItem("socialloop.theme", dark ? "light" : "dark");
-            setDark(!dark);
-          }}
-        />
+        {restoring ? (
+          <Stack
+            role="status"
+            aria-busy="true"
+            spacing={2}
+            sx={{
+              minHeight: "100vh",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <CircularProgress size={28} />
+            <span>Restoring session...</span>
+          </Stack>
+        ) : (
+          <Shell
+            dark={dark}
+            toggle={() => {
+              localStorage.setItem("socialloop.theme", dark ? "light" : "dark");
+              setDark(!dark);
+            }}
+          />
+        )}
       </Auth.Provider>
     </ThemeProvider>
   );
