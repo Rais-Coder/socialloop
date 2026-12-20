@@ -2,11 +2,11 @@
 
 ## Render backend
 
-1. After approval, publish the existing repository to GitHub.
+1. The private GitHub repository (https://github.com/Rais-Coder/socialloop.git) is configured as local origin. Push only after publication approval.
 2. Use the verified dedicated Atlas database and restricted application user.
 3. Use the existing verified Cloudinary account.
 4. Connect the repository to Render using render.yaml (backend root directory).
-5. Configure MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, CLOUDINARY_URL and NODE_ENV=production in Render. Render provides PORT. Omit LOCAL_IMAGE_STORAGE in production.
+5. Configure MONGODB_URI, JWT_SECRET, CLIENT_ORIGIN, CLOUDINARY_URL and NODE_ENV=production in Render. Render provides PORT. Set LOCAL_IMAGE_STORAGE=false (the Render blueprint sets it explicitly).
 6. Verify the health endpoint. Do not put secrets in repository files.
 
 ## Vercel frontend
@@ -42,3 +42,11 @@ This explicit opt-in browser scenario starts a local API using the configured re
 The hosted service diagnostic is not a public Render/Vercel acceptance test.
 
 An explicit independent Cloudinary browser check can be run without Atlas by setting SOCIALLOOP_SMOKE_DB=isolated before npm run test:real. It connects to MongoDB Memory Server and the real configured Cloudinary account. This scenario passed on December 20 and removed its synthetic data and two cloud images. It is not evidence of Atlas connectivity. Leave SOCIALLOOP_SMOKE_DB unset for actual Atlas acceptance. The Atlas mode passed on December 20 and verified removal of its exact generated accounts, posts and cloud images.
+
+## Interrupted smoke recovery
+
+Every controlled smoke test prints its random suffix before creating data. If a browser or test runner is forcibly interrupted, from backend run the following with that exact 16-character hexadecimal suffix (never a wildcard):
+
+    npx tsx tests/cleanup-smoke.ts <exact-suffix>
+
+The recovery tool verifies the configured socialloop database, restricts accounts to the two exact generated username/email pairs, finds only their posts and removes only their Cloudinary images. It verifies zero matching users/posts and confirms image deletion. It does not drop collections or the database.

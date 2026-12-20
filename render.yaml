@@ -17,3 +17,5 @@ services:
         sync: false
       - key: CLOUDINARY_URL
         sync: false
+      - key: LOCAL_IMAGE_STORAGE
+        value: "false"

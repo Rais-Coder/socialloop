@@ -124,3 +124,11 @@ Frontend:
     npm run dev
 
 Frontend http://localhost:5173, API http://localhost:4000/health. The alternative npm run dev:local uses an isolated database and local image files.
+
+## Final local acceptance
+
+The latest verification on December 20 used the already configured Atlas and Cloudinary services. Atlas connected in 569 ms, ping took 81 ms, the selected database was socialloop, the readWrite role was confirmed, and the only collections were posts and users. Cloudinary authenticated ping completed in 794 ms and the diagnostic upload returned HTTP 200 over HTTPS before verified deletion.
+
+The latest isolated suites passed (15 backend, 9 frontend, 1 Playwright). The expanded controlled Atlas/Cloudinary browser test passed in 31.8 seconds, with optimistic like/comment state checked before server writes, concurrent duplicate-like prevention, unlike, search, cursor pagination and exact collection verification. All controlled test data and images were removed.
+
+The supplied private repository is configured as local origin: https://github.com/Rais-Coder/socialloop.git. Publishing or deploying requires approval.

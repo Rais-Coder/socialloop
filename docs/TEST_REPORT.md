@@ -43,3 +43,13 @@ Gitleaks working tree, staged changes and initial committed history: PASS (no le
 Initial Atlas preflight failed after 32 ms because the hostname was a placeholder. After the actual cluster URI was entered, its duplicate assignment prefix and database path were corrected in the ignored local .env. Final preflight: Atlas PASS, connect 1,146 ms, ping 78 ms, database socialloop and collections posts/users. Cloudinary authenticated ping PASS in 812 ms, HTTPS HTTP 200 and verified diagnostic removal PASS.
 
 Normal entry-point verification: npm run dev using the corrected ignored backend/.env started successfully. Backend /health, frontend HTML and public Atlas feed through the frontend proxy all returned HTTP 200. The controlled real-service test passed in 40.3 seconds (46.0 seconds overall) and cleanup verified absence of the exact synthetic accounts, posts and Cloudinary images.
+
+## Final acceptance rerun
+
+- Atlas preflight: PASS; connection 569 ms, ping 81 ms, socialloop database, readWrite role, exactly posts and users.
+- Cloudinary: PASS; authenticated ping 794 ms, real upload, HTTPS delivery HTTP 200, and verified diagnostic deletion.
+- Backend: 15/15 passed. Frontend: 9/9 passed. Isolated Playwright: 1/1 passed (15.7 seconds).
+- Production builds (TypeScript and Vite), ESLint and full dependency audits: PASS; zero vulnerabilities in both packages.
+- Expanded real-service Playwright: 1/1 passed (31.8 seconds; 35.6 seconds overall). It verified signup/login, three post types, real HTTPS image retrieval, guest feed, cross-user engagement, optimistic likes/comments before network requests reached the server, DB counts still zero at that point, five concurrent duplicate likes leaving one embedded like, unlike and relike, refresh persistence, usernames and counts, search by unique author, three one-item cursor pages with no duplicates or omissions, browser search, unauthorized actions, four viewport widths, and exact collection names before and after cleanup.
+- Initial test-harness failures involved a premature preview-clear assertion and a prematurely removed Playwright route. The first run cleaned its exact generated data. The interrupted second run was recovered using its exact suffix: two users, three posts and two images removed; zero matching users/posts remained. Both issues were corrected before the final passing run.
+- Final smoke cleanup: exact generated accounts, posts and cloud images removed and absence verified.

@@ -21,3 +21,9 @@ Initial validated application commit: 6331687. Working directory, staged changes
 Actual Atlas connection passed (1,146 ms, ping 78 ms), verified socialloop database and exactly posts/users collections with readWrite permission. Cloudinary authenticated ping (812 ms), HTTPS upload delivery (HTTP 200) and diagnostic cleanup passed. Separate real Cloudinary browser acceptance with isolated MongoDB and combined real Atlas/Cloudinary browser acceptance both passed. Synthetic accounts, posts and cloud images were removed and absence verified.
 
 Normal local frontend and backend are running with the verified Atlas/Cloudinary configuration. Health, frontend and proxied public feed returned HTTP 200. The remaining blockers are GitHub publication approval and public Render/Vercel deployment and acceptance.
+
+## Final expanded acceptance
+
+Latest cloud preflight: Atlas PASS (569 ms connection, 81 ms ping); readWrite role and exactly users/posts collections verified. Cloudinary PASS (794 ms authenticated ping, HTTP 200 image delivery and verified deletion). Backend 15/15, frontend 9/9, isolated browser 1/1 and expanded real Atlas/Cloudinary browser 1/1 passed. The latter verified all 16 requested assertions, including immediate optimistic UI before server writes, concurrent duplicate likes, search and pagination. Exact generated accounts, posts and cloud images were removed. Two test-harness issues were corrected and interrupted test data was recovered by exact suffix.
+
+The private GitHub repository is configured as local origin. Publication, Render/Vercel deployment and public acceptance remain pending approval.
